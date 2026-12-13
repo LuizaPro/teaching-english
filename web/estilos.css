@@ -67,9 +67,21 @@ a { color: inherit; }
 a.titulo:hover { opacity: .75; }
 
 /* Volver al inicio: una escuelita, a la izquierda del título */
-.casa { grid-row: 1; grid-column: 1; justify-self: end; margin-right: 14px; width: 46px; height: 46px; transition: transform .22s var(--curva); }
-.casa svg { display: block; width: 100%; height: 100%; }
-.casa:hover { transform: translateY(-4px) rotate(-4deg); }
+/* Con marco de botón, como la bandera, y al pasar el ratón dice adónde lleva («Inicio» / «Home», su aria-label) */
+.casa {
+  position: relative; grid-row: 1; grid-column: 1; justify-self: end; margin-right: 14px; width: 46px; height: 46px;
+  padding: 3px; border: 2px solid var(--tinta); border-radius: 10px; background: rgb(255 255 255 / .55);
+}
+.casa svg { display: block; width: 100%; height: 100%; transition: transform .22s var(--curva); }
+.casa:hover { background: var(--blanco); }
+.casa:hover svg { transform: translateY(-2px) rotate(-4deg); }
+.casa::after {
+  content: attr(aria-label); position: absolute; top: calc(100% + 6px); left: 50%; translate: -50% -4px;
+  padding: 4px 9px; border-radius: 6px; background: var(--tinta); color: var(--blanco);
+  font: 600 13px/1.2 var(--letra); white-space: nowrap; opacity: 0; pointer-events: none;
+  transition: opacity .15s, translate .15s;
+}
+.casa:hover::after, .casa:focus-visible::after { opacity: 1; translate: -50% 0; }
 
 /* Botón de idioma: una bandera en colores pastel, la del idioma al que se cambia al pulsarla */
 .idioma {
@@ -150,6 +162,16 @@ html:has(> body.inicio) { overflow: hidden; }
 }
 .lado-izq { left: 2vw; }
 .lado-der { right: 2vw; }
+/* En los apartados, solo en el ordenador: fijos a los lados mientras bajas, en el hueco que deja el contenido */
+body:not(.inicio) .lado { display: none; }
+@media (min-width: 1280px) {
+  body:not(.inicio) .lado {
+    display: block; position: fixed; top: 14px; height: calc(100vh - 28px);
+    width: min(300px, (100vw - 1024px) / 2 - 24px); pointer-events: none;
+  }
+  body:not(.inicio) .lado-izq { left: 12px; }
+  body:not(.inicio) .lado-der { right: 12px; }
+}
 
 /* ---------- Páginas interiores ---------- */
 .pagina { max-width: var(--ancho); margin: 0 auto; padding: 48px var(--margen) 96px; }

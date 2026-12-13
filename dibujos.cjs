@@ -216,7 +216,7 @@ function lado(semilla, izquierda, extra = 0, ancho = W, esc = Math.sqrt(ancho / 
 
 fs.writeFileSync(dir + "/aula.svg", aula());
 fs.writeFileSync(dir + "/lado-izq.svg", lado(7, true, 7));
-fs.writeFileSync(dir + "/lado-der.svg", lado(23, false));
+fs.writeFileSync(dir + "/lado-der.svg", lado(23, false, 7));
 fs.writeFileSync(dir + "/lado-izq-movil.svg", lado(7, true, 4, 110, 0.72));
 fs.writeFileSync(dir + "/lado-der-movil.svg", lado(23, false, 4, 110, 0.72));
 console.log("ok");
