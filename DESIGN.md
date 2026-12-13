@@ -20,14 +20,14 @@ Sale de los croquis de Luiza. Esta es la tercera versión, con los retoques que 
 
 ## Colores
 
-Los ha elegido ella. Las carpetas van en orden cromático: rojo (Common mistakes), naranja (Theory), verde (Personal interpretation) y azul (Lesson plan).
+Los ha elegido ella. El orden de los apartados no cambia (Theory, Personal interpretation, Common mistakes, Lesson plan); los colores sí van en orden cromático: rojo, naranja, verde y azul.
 
 | Uso | Color | Variable |
 |---|---|---|
 | Fondo de todas las páginas | lila pastel `#E6DAF4` («es mi página, entonces es lila») | `--lila` |
-| Theory | naranja `#FDBB86` (el azul se perdía sobre el lila) | `--naranja` |
-| Personal interpretation | verde `#B9E4C2` (es su color) | `--verde` |
-| Common mistakes | rojo `#F4A0A0` | `--rojo` |
+| Theory | rojo `#F4A0A0` | `--rojo` |
+| Personal interpretation | naranja `#FDBB86` | `--naranja` |
+| Common mistakes | verde `#B9E4C2` | `--verde` |
 | Lesson plan | azul pastel `#8DB6E6`, el de la camiseta del niño rubio de la clase (antes era amarillo) | `--azul` |
 | Notas y números de la lámina | amarillo `#FBE38C` | `--amarillo` |
 | Cajones del archivador | madera clara `#E8CFA6`, como los pupitres | — |
@@ -72,6 +72,7 @@ Todo sale de `dibujos.cjs`. Para volver a generarlo: `node dibujos.cjs web/image
   - Al pasar el ratón la carpeta sube; al pulsarla sale del cajón y se convierte en la cabecera del apartado.
   - En el apartado abierto, su cajón está sacado y el hueco de la carpeta queda en línea discontinua: la carpeta es la que está abierta debajo.
   - Al cambiar de apartado, la carpeta abierta vuelve a su cajón y sale la otra. Lo hacen las transiciones entre páginas del navegador (`@view-transition`); donde no existen, la página cambia sin más.
+- **Inicio** (`.casa`): una escuelita en colores pastel a la izquierda del título, solo en los apartados. Vuelve a la portada; no lleva la palabra «home».
 - **Idioma** (`.idioma`): en el ordenador, la pastilla ES · EN. En el móvil, una bandera en colores pastel (España o Reino Unido) que enseña el idioma al que se cambia al tocarla y gira al hacerlo.
 - **Título en el móvil**: dos renglones, «LINGÜÍSTICA APLICADA» grande y «A LA ENSEÑANZA DEL INGLÉS» debajo, más pequeño y espaciado. Por eso el título va en dos `<span>`.
 - **Opciones** (`.opcion`): los cuatro rectángulos anchos de Theory y Personal interpretation. Se abren al pinchar.

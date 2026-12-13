@@ -27,9 +27,9 @@
   --c: var(--naranja);
 }
 
-[data-seccion="theory"] { --c: var(--naranja); }
-[data-seccion="interpretation"] { --c: var(--verde); }
-[data-seccion="mistakes"] { --c: var(--rojo); }
+[data-seccion="theory"] { --c: var(--rojo); }
+[data-seccion="interpretation"] { --c: var(--naranja); }
+[data-seccion="mistakes"] { --c: var(--verde); }
 [data-seccion="lesson-plan"] { --c: var(--azul); }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -64,6 +64,11 @@ a { color: inherit; }
   letter-spacing: 0.01em; line-height: 1.15; text-decoration: none;
 }
 a.titulo:hover { opacity: .75; }
+
+/* Volver al inicio: una escuelita, a la izquierda del título (solo en los apartados) */
+.casa { grid-row: 1; grid-column: 1; justify-self: end; margin-right: 14px; width: 46px; height: 46px; transition: transform .22s var(--curva); }
+.casa svg { display: block; width: 100%; height: 100%; }
+.casa:hover { transform: translateY(-4px) rotate(-4deg); }
 
 /* Botón de idioma: se marca el idioma que se está viendo */
 .idioma {
@@ -208,6 +213,7 @@ html:has(> body.inicio) { overflow: hidden; }
   .titulo { max-width: none; margin: 0 4px; padding: 0; font-size: 4.3vw; line-height: 1.2; }
   .titulo span { display: block; white-space: nowrap; }
   .titulo span + span { margin-top: 3px; font-size: 2.85vw; font-weight: 600; letter-spacing: .07em; }
+  .casa { justify-self: start; margin: 0; width: 38px; height: 38px; }
   .idioma { margin-left: 0; justify-self: end; padding: 0; overflow: hidden; border-radius: 8px; background: none; }
   .idioma span { display: none; }
   html[lang="en"] .bandera[data-para="es"], html[lang="es"] .bandera[data-para="en"] { display: block; }
