@@ -11,7 +11,8 @@ purpose.
 
 Exception: the fonts in web/fuentes (Lexend and Kalam) are not Luiza's. They
 are distributed under the SIL Open Font License 1.1; see OFL-lexend.txt and
-OFL-kalam.txt in that folder.
+OFL-kalam.txt in that folder. The lettering inside the drawings is drawn from
+Dancing Script and Lexend, also under that licence (OFL-dancing-script.txt).
 
 ---
 
@@ -28,4 +29,5 @@ otro sitio ni para ningún otro fin.
 
 Excepción: las fuentes de web/fuentes (Lexend y Kalam) no son de Luiza. Se
 distribuyen con la SIL Open Font License 1.1; ver OFL-lexend.txt y
-OFL-kalam.txt en esa carpeta.
+OFL-kalam.txt en esa carpeta. Las letras de los dibujos salen de Dancing Script
+y Lexend, con la misma licencia (OFL-dancing-script.txt).

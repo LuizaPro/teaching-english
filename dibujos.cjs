@@ -3,6 +3,9 @@
 // profe() es el dibujo de reserva: pelo largo oscuro y ondulado, cejas marcadas, ojos verdeazulados, sonrisa suave.
 // Uso: node dibujos.cjs web/imagenes
 const fs = require("fs");
+// Las letras de los dibujos van como trazos (las hace letras-a-trazos.py): un SVG usado como imagen no puede cargar
+// las letras de la web, y cada aparato ponía la suya. La pizarra usa Dancing Script, la que se veía en el móvil.
+const LETRAS = require("./dibujos-letras.json");
 const dir = process.argv[2];
 const n = (v) => Math.round(v * 10) / 10;
 
@@ -102,7 +105,7 @@ function aula() {
   // Pizarra
   p.push(`<rect x="530" y="50" width="320" height="160" rx="10" fill="#D9B98C"/><rect x="542" y="62" width="296" height="136" rx="4" fill="#4E7D6B"/>`);
   p.push(`<rect x="522" y="206" width="336" height="10" rx="4" fill="#C49F70"/><rect x="580" y="201" width="24" height="6" rx="2" fill="#F4F1E8"/><rect x="614" y="201" width="16" height="6" rx="2" fill="#FBE38C"/>`);
-  p.push(`<text x="690" y="146" text-anchor="middle" font-family="'Segoe Print', 'Comic Sans MS', cursive" fill="#F4F1E8" font-size="46">Lesson plan</text>`);
+  p.push(`<path transform="translate(${n(690 - LETRAS["Lesson plan"].ancho / 2)} 146)" fill="#F4F1E8" d="${LETRAS["Lesson plan"].d}"/>`);
   // La profe, a la izquierda de la pizarra, señalándola. Si está profe.png (hecha con IA a partir de su foto), se usa esa.
   const foto = require("path").join(__dirname, "profe.png");
   p.push(fs.existsSync(foto)
@@ -147,14 +150,14 @@ const OBJETOS = {
   libro: `<rect x="-36" y="-28" width="72" height="56" rx="5" fill="#F4A0A0"/><rect x="-36" y="-28" width="12" height="56" rx="4" fill="#E07F7F"/><rect x="28" y="-24" width="6" height="48" rx="2" fill="#FFFDF8"/><rect x="-12" y="-10" width="34" height="6" rx="3" fill="#FFFDF8" opacity=".8"/>`,
   regla: `<rect x="-50" y="-11" width="100" height="22" rx="3" fill="#FDBB86"/>${[-40, -30, -20, -10, 0, 10, 20, 30, 40].map((x, i) => `<rect x="${x}" y="-11" width="2" height="${i % 2 ? 6 : 10}" fill="${TINTA}" opacity=".45"/>`).join("")}`,
   goma: `<rect x="-26" y="-14" width="52" height="28" rx="6" fill="#F4A0A0"/><rect x="2" y="-14" width="24" height="28" rx="6" fill="#9FC8E8"/><rect x="2" y="-14" width="6" height="28" fill="#9FC8E8"/>`,
-  hoja: `<rect x="-30" y="-38" width="60" height="76" rx="4" fill="#fff"/>${[-12, -2, 8, 18, 28].map((y) => `<rect x="-20" y="${y}" width="40" height="3" rx="1.5" fill="#D5CBE5"/>`).join("")}<text x="2" y="-18" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="20" fill="#E0605F">A+</text>`,
+  hoja: `<rect x="-30" y="-38" width="60" height="76" rx="4" fill="#fff"/>${[-12, -2, 8, 18, 28].map((y) => `<rect x="-20" y="${y}" width="40" height="3" rx="1.5" fill="#D5CBE5"/>`).join("")}<path transform="translate(2 -18)" fill="#E0605F" d="${LETRAS["A+"].d}"/>`,
   globo: `<path d="M-30 -4 A32 32 0 0 0 30 12" stroke="#C49F70" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="-3" y="28" width="6" height="14" fill="#C49F70"/><rect x="-20" y="40" width="40" height="9" rx="4" fill="#B7A3DC"/><circle cx="0" cy="-4" r="30" fill="#A9D8E6"/><path d="M-16 -20 q8 -8 17 -3 q4 6 -2 10 q-6 2 -3 9 q-6 4 -11 -2 q-5 -7 -1 -14z" fill="#9ED3A8"/><path d="M8 -2 q9 -3 14 3 q1 9 -7 13 q-7 2 -9 -4 q-3 -8 2 -12z" fill="#9ED3A8"/>`,
   bote: `<g transform="rotate(-12 -8 -10)"><rect x="-14" y="-44" width="9" height="40" fill="#FBE38C"/><rect x="-14" y="-50" width="9" height="7" rx="2" fill="#F4A0A0"/></g><rect x="-3" y="-48" width="9" height="44" fill="#B9E4C2"/><g transform="rotate(14 12 -10)"><rect x="12" y="-40" width="5" height="38" rx="2" fill="#B5582E"/><path d="M11 -40 Q14.5 -56 18 -40Z" fill="#FDBB86"/></g><rect x="-26" y="-10" width="52" height="48" rx="8" fill="#9F8CC4"/><rect x="-29" y="-14" width="58" height="9" rx="4.5" fill="#B7A3DC"/>`,
   tijeras: `<circle cx="-30" cy="-12" r="11" fill="none" stroke="#F4A0A0" stroke-width="7"/><circle cx="-30" cy="14" r="11" fill="none" stroke="#F4A0A0" stroke-width="7"/><path d="M-20 -8 L42 10 L-18 4Z" fill="#C9C3D4"/><path d="M-20 10 L42 -8 L-18 -2Z" fill="#B3ABC2"/><circle cx="2" cy="1" r="3" fill="${TINTA}"/>`,
   clip: `<path d="M-6 -36 v56 a12 12 0 0 0 24 0 v-50 a7 7 0 0 0 -14 0 v44" stroke="#A59CB5" stroke-width="5" fill="none" stroke-linecap="round"/>`,
   estrella: `<path d="M0 -30 L9 -10 L31 -8 L14 7 L19 29 L0 18 L-19 29 L-14 7 L-31 -8 L-9 -10Z" fill="#FBE38C" stroke="#F2C94C" stroke-width="3" stroke-linejoin="round"/>`,
   cuaderno: `<rect x="-30" y="-36" width="60" height="74" rx="5" fill="#B9E4C2"/><rect x="-18" y="-14" width="36" height="16" rx="3" fill="#FFFDF8"/>${[-22, -10, 2, 14].map((x) => `<rect x="${x}" y="-42" width="5" height="12" rx="2.5" fill="#A59CB5"/>`).join("")}`,
-  cubo: `<rect x="-28" y="-28" width="56" height="56" rx="8" fill="#FDBB86"/><rect x="-21" y="-21" width="42" height="42" rx="5" fill="none" stroke="#FFFDF8" stroke-width="3"/><text x="0" y="13" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-weight="700" font-size="34" fill="${TINTA}">A</text>`,
+  cubo: `<rect x="-28" y="-28" width="56" height="56" rx="8" fill="#FDBB86"/><rect x="-21" y="-21" width="42" height="42" rx="5" fill="none" stroke="#FFFDF8" stroke-width="3"/><path transform="translate(${n(-LETRAS.A.ancho / 2)} 13)" fill="${TINTA}" d="${LETRAS.A.d}"/>`,
   pincel: `<rect x="-46" y="-5" width="58" height="10" rx="5" fill="#B5582E"/><rect x="10" y="-7" width="14" height="14" fill="#C9C3D4"/><path d="M24 -7 Q46 -6 50 0 Q46 6 24 7Z" fill="#9FC8E8"/>`,
   cera: `<rect x="-34" y="-9" width="56" height="18" rx="3" fill="#B7A3DC"/><rect x="-22" y="-9" width="6" height="18" fill="#9F8CC4"/><rect x="4" y="-9" width="6" height="18" fill="#9F8CC4"/><path d="M22 -9 L40 -3 L40 3 L22 9Z" fill="#B7A3DC"/>`,
   calculadora: `<rect x="-24" y="-34" width="48" height="68" rx="7" fill="#9F8CC4"/><rect x="-17" y="-27" width="34" height="14" rx="3" fill="#E6F2E0"/>${[0, 1, 2].flatMap((c) => [0, 1, 2].map((f) => `<rect x="${-17 + c * 12}" y="${-6 + f * 12}" width="9" height="9" rx="2" fill="#FFFDF8"/>`)).join("")}`,

@@ -5,7 +5,8 @@ Sale de los croquis de Luiza. Esta es la tercera versión, con los retoques que 
 ## Estructura
 
 - Arriba, en el centro, el título en mayúsculas, sin recuadro y en negro (prueba de Luiza; puede cambiar de color): «Applied Linguistics for English Language Teaching» en inglés y «Lingüística aplicada a la enseñanza del inglés» en español.
-- Pegado a la derecha del título está el botón ES · EN, que cambia la web entre inglés y español. Va ahí y no en la esquina para no tapar el material escolar del lado derecho.
+- Pegado a la derecha del título está el botón de idioma, una bandera, que cambia la web entre inglés y español. En el ordenador va ahí y no en la esquina para no tapar el material escolar del lado derecho.
+- **El móvil y el ordenador son la misma web.** Solo cambian el tamaño y la colocación de las piezas; nada se ve en uno y no en el otro. Todo cambio de diseño se aplica y se mira en los dos.
 - Debajo, el menú: cuatro carpetas pequeñas, cada una con su pestaña. Es el mismo en todas las páginas.
 - La portada ocupa una sola pantalla y no se desplaza: solo sirve para ver dónde pinchar.
   - A cada lado hay una rama de laurel grande que apunta hacia fuera. De ella sale material escolar pequeño que sube, desordenado y cada vez más pequeño, hasta la altura del título.
@@ -44,6 +45,7 @@ Están en `web/fuentes`, con licencia OFL.
 
 - **Lexend** para todo. Se diseñó para que leer cueste menos, y encaja en una web de enseñanza.
 - **Kalam** para lo que parece escrito a mano: las notas sobre el lesson plan y los nombres de los cajones, escritos con tiza.
+- **Dancing Script** solo en los dibujos: «Lesson plan» en la pizarra de la clase y el «A+» de las hojas. Es la letra que ponía el móvil de Luiza y le gustó más que la del ordenador. Va convertida en trazos (`dibujos-letras.json`, hecho con `letras-a-trazos.py`), porque un SVG usado como imagen no puede cargar letras y cada aparato ponía la suya.
 
 ## Dibujos
 
@@ -78,8 +80,8 @@ Todo sale de `dibujos.cjs`. Para volver a generarlo: `node dibujos.cjs web/image
   - En el móvil la carpeta elegida sale solo hasta media altura, para no tapar el cajón de arriba ni el título.
   - Lo hace `web/menu.js` con animaciones de JavaScript (Web Animations), así que funciona en todos los navegadores. Las páginas llevan `?v=N` en el CSS y el JS: al cambiarlos, se sube el número en las cinco páginas para que nadie vea una mezcla de versión vieja y nueva.
 - **Inicio** (`.casa`): una escuelita en colores pastel a la izquierda del título, en todas las páginas. Vuelve a la portada; no lleva la palabra «home».
-- **Idioma** (`.idioma`): en el ordenador, la pastilla ES · EN. En el móvil, una bandera en colores pastel (España o Reino Unido) que enseña el idioma al que se cambia al tocarla y gira al hacerlo.
-- **Título en el móvil**: dos renglones, «LINGÜÍSTICA APLICADA» grande y «A LA ENSEÑANZA DEL INGLÉS» debajo, más pequeño y espaciado. Por eso el título va en dos `<span>`.
+- **Idioma** (`.idioma`): una bandera en colores pastel (España o Reino Unido), en el ordenador y en el móvil. Enseña el idioma al que se cambia al pulsarla y gira al hacerlo.
+- **Título**: dos renglones, «LINGÜÍSTICA APLICADA» grande y «A LA ENSEÑANZA DEL INGLÉS» debajo, más pequeño y espaciado, en el ordenador y en el móvil. Por eso el título va en dos `<span>`.
 - **Opciones** (`.opcion`): los cuatro rectángulos anchos de Theory y Personal interpretation. Se abren al pinchar.
 - **Lámina con notas** (`.lamina` y `.punto`): una imagen con números que abren notas. Está en Lesson plan.
 
