@@ -4,7 +4,7 @@ Sale de los croquis de Luiza. Esta es la tercera versión, con los retoques que 
 
 ## Estructura
 
-- Arriba, en el centro, el título dentro de un recuadro: «Applied Linguistics for English Language Teaching» en inglés y «Lingüística aplicada a la enseñanza del inglés» en español.
+- Arriba, en el centro, el título en mayúsculas, sin recuadro y en negro (prueba de Luiza; puede cambiar de color): «Applied Linguistics for English Language Teaching» en inglés y «Lingüística aplicada a la enseñanza del inglés» en español.
 - Pegado a la derecha del título está el botón ES · EN, que cambia la web entre inglés y español. Va ahí y no en la esquina para no tapar el material escolar del lado derecho.
 - Debajo, el menú: cuatro carpetas pequeñas, cada una con su pestaña. Es el mismo en todas las páginas.
 - La portada ocupa una sola pantalla y no se desplaza: solo sirve para ver dónde pinchar.
