@@ -1,0 +1,76 @@
+# Diseño
+
+Sale de los croquis de Luiza. Esta es la tercera versión, con los retoques que pidió después de verla.
+
+## Estructura
+
+- Arriba, en el centro, el título «Teaching English», pequeño y dentro de un recuadro.
+- Pegado a la derecha del título está el botón ES · EN, que cambia la web entre inglés y español. Va ahí y no en la esquina para no tapar el material escolar del lado derecho.
+- Debajo, el menú: cuatro carpetas pequeñas, cada una con su pestaña. Es el mismo en todas las páginas.
+- La portada ocupa una sola pantalla y no se desplaza: solo sirve para ver dónde pinchar.
+  - A cada lado hay una rama de laurel grande que apunta hacia fuera. De ella sale material escolar pequeño que sube, desordenado y cada vez más pequeño, hasta la altura del título.
+  - El lado izquierdo lleva siete piezas más que el derecho, puestas en los huecos que quedaban. El derecho ya estaba lleno y no se toca.
+  - Abajo, en el centro y entre las dos ramas de laurel, está la clase vista desde el fondo: la pizarra (solo pone «Lesson plan»), la profe a su lado señalándola desde su mesa y dos filas de chicos y chicas de espaldas, cada uno con su pupitre.
+  - Los alumnos van todos juntos, sin hueco en medio: siete atrás y cinco delante.
+  - Son variados: piel de clara a muy oscura, pelo de distintos colores y peinados, y camisetas de siete colores (rosa, verde agua, azul claro, azul, morado, naranja y amarillo).
+  - Todo va en proporción: la profe, que está más lejos, se ve algo más pequeña que los alumnos.
+  - No hay manzanas, porque son «muy americano».
+- En los apartados sí se puede bajar.
+
+## Colores
+
+Los ha elegido ella:
+
+| Uso | Color | Variable |
+|---|---|---|
+| Fondo de todas las páginas | lila pastel `#E6DAF4` («es mi página, entonces es lila») | `--lila` |
+| Theory | naranja `#FDBB86` (el azul se perdía sobre el lila) | `--naranja` |
+| Personal interpretation | verde `#B9E4C2` (es su color) | `--verde` |
+| Common mistakes | rojo `#F4A0A0` | `--rojo` |
+| Lesson plan | amarillo `#FBE38C` | `--amarillo` |
+| Texto | ciruela `#36264D`, nunca negro (no le gusta) | `--tinta` |
+| Texto suave | `#5E5175` | `--tinta-suave` |
+
+No se añaden más colores. Si hace falta uno, se decide aquí primero.
+
+## Letras
+
+Están en `web/fuentes`, con licencia OFL.
+
+- **Lexend** para todo. Se diseñó para que leer cueste menos, y encaja en una web de enseñanza.
+- **Kalam** solo para las notas que aparecen sobre el lesson plan, como si estuvieran escritas a mano.
+
+## Dibujos
+
+Están en `web/imagenes`:
+
+- `aula.svg`: la clase. Se ve entera, sin recortes: ocupa como mucho el 58 % del ancho y nunca sube hasta las carpetas.
+- `lado-izq.svg` y `lado-der.svg`: el laurel con el material escolar de cada lado. Son distintos a propósito, para que no se vean en espejo.
+
+**La profe se parece a Luiza.** Es una ilustración hecha con IA a partir de su foto, con su permiso:
+
+- Se generó en Higgsfield con el modelo Nano Banana 2.1.
+- Después, en local, con `recortar-profe.ps1`: se le quitó el fondo blanco, se retocó el tono de piel y el collar se cambió por uno plateado con un corazón.
+- El resultado está en `profe.png`, en la raíz del proyecto.
+
+Su foto no se guarda en el proyecto.
+
+Todo sale de `dibujos.cjs`. Para volver a generarlo: `node dibujos.cjs web/imagenes`.
+
+- El script mete `profe.png` dentro de `aula.svg`.
+- Si `profe.png` no existe, usa una profe dibujada a mano, que sirve solo de reserva.
+- Ojo: el script reescribe los SVG, así que cualquier cambio hecho a mano en ellos se pierde.
+
+## Piezas
+
+- **Carpeta** (`.carpeta`): el rectángulo pastel con su pestaña. Se usa en el menú y en la cabecera de cada apartado.
+  - La carpeta del apartado en el que estás lleva debajo una raya ciruela.
+- **Opciones** (`.opcion`): los cuatro rectángulos anchos de Theory y Personal interpretation. Se abren al pinchar.
+- **Lámina con notas** (`.lamina` y `.punto`): una imagen con números que abren notas. Está en Lesson plan.
+
+## Movimiento
+
+- Al cargar, las carpetas y la clase suben una vez.
+- Las carpetas se levantan al pasar el ratón.
+- Los números se hunden al pulsarlos.
+- Con «reducir movimiento» activado no se mueve nada.

@@ -1,0 +1,189 @@
+/* Teaching English. Fondo lila (lo pidió la clienta) y una carpeta pastel por apartado (ver DESIGN.md). */
+
+@font-face { font-family: "Lexend"; src: url("fuentes/lexend.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Kalam"; src: url("fuentes/kalam-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Kalam"; src: url("fuentes/kalam-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --lila: #E6DAF4; /* avoid-ai-design-ignore: C3, SD8 (el lila lo eligió la clienta: «es mi página, entonces es lila») */
+  --blanco: #FFFFFF;
+  --tinta: #36264D;       /* ciruela: el negro no le gusta */
+  --tinta-suave: #5E5175;
+  --raya: #D5CBE5;
+
+  --naranja: #FDBB86;
+  --verde: #B9E4C2;
+  --rojo: #F4A0A0;
+  --amarillo: #FBE38C;
+
+  --letra: "Lexend", "Segoe UI", sans-serif;
+  --boli: "Kalam", "Segoe Print", cursive;
+
+  --ancho: 1120px;
+  --margen: clamp(16px, 4vw, 48px);
+  --radio: 14px;
+  --curva: cubic-bezier(.2, .7, .2, 1);
+  --c: var(--naranja);
+}
+
+[data-seccion="theory"] { --c: var(--naranja); }
+[data-seccion="interpretation"] { --c: var(--verde); }
+[data-seccion="mistakes"] { --c: var(--rojo); }
+[data-seccion="lesson-plan"] { --c: var(--amarillo); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--lila); color: var(--tinta); font: 400 17px/1.6 var(--letra); }
+h1, h2 { margin: 0; font-weight: 700; line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 6px; }
+
+.saltar { position: absolute; left: 16px; top: -80px; z-index: 10; padding: 12px 16px; background: var(--tinta); color: #fff; font-weight: 600; text-decoration: none; }
+.saltar:focus { top: 12px; }
+
+/* Carpeta: rectángulo pastel con su pestaña arriba a la izquierda */
+.carpeta { position: relative; background: var(--c); border-radius: 0 var(--radio) var(--radio) var(--radio); }
+.carpeta::before {
+  content: ""; position: absolute; bottom: calc(100% - 1px); left: 0;
+  width: 40%; height: clamp(9px, 14%, 16px); background: inherit;
+  border-radius: 8px 8px 0 0;
+}
+
+/* ---------- Cabecera: título pequeño y menú de carpetas, igual en todas las páginas ---------- */
+/* Título en el centro y el botón de idioma pegado a su derecha, sin tapar el material de los lados */
+.cabecera { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 22px var(--margen) 0; }
+.cabecera > nav { grid-column: 1 / -1; }
+/* El título va en un recuadro algo más ancho que el texto, como en el croquis */
+.titulo {
+  grid-column: 2; margin: 0; padding: 8px clamp(28px, 4vw, 56px);
+  border: 2px solid var(--tinta); border-radius: 16px; background: rgb(255 255 255 / .5);
+  font-size: clamp(22px, 2.4vw, 32px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; text-decoration: none;
+}
+a.titulo:hover { background: var(--blanco); }
+
+/* Botón de idioma: se marca el idioma que se está viendo */
+.idioma {
+  grid-row: 1; grid-column: 3; justify-self: start; margin-left: 14px;
+  display: flex; gap: 2px; padding: 3px;
+  border: 2px solid var(--tinta); border-radius: 999px; background: rgb(255 255 255 / .5);
+  color: var(--tinta); font: 600 13px/1 var(--letra); cursor: pointer;
+}
+.idioma:hover { background: var(--blanco); }
+.idioma span { padding: 6px 9px; border-radius: 999px; }
+html[lang="es"] .idioma [lang="es"], html[lang="en"] .idioma [lang="en"] { background: var(--tinta); color: var(--blanco); }
+.carpetas { display: flex; justify-content: center; gap: 30px 16px; margin: 28px 0 0; padding: 0; list-style: none; }
+.carpetas a {
+  display: flex; align-items: flex-end; width: clamp(120px, 11vw, 148px); aspect-ratio: 3 / 2; padding: 10px 12px;
+  color: var(--tinta); text-decoration: none; text-align: left;
+  font-size: 14.5px; font-weight: 600; line-height: 1.15;
+  transition: transform .22s var(--curva);
+}
+.carpetas a:hover { transform: translateY(-5px); }
+.carpetas a[aria-current="page"]::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: -11px;
+  height: 4px; border-radius: 2px; background: var(--tinta);
+}
+.carpetas li { animation: subir .55s var(--curva) backwards; animation-delay: calc(var(--i) * 70ms + 60ms); }
+@keyframes subir { from { opacity: 0; transform: translateY(18px); } }
+
+/* ---------- Portada: una sola pantalla, sin desplazamiento ---------- */
+.inicio { position: relative; height: 100vh; height: 100dvh; overflow: hidden; }
+/* La clase va en el centro, entre las dos ramas de laurel, y nunca tapa las carpetas */
+.aula {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; margin: 0 auto;
+  width: min(58vw, (100vh - 240px) * 2.4); height: auto;
+  animation: subir .8s var(--curva) .25s backwards;
+}
+/* A cada lado, una rama de laurel que apunta hacia fuera y material escolar que sale de ella y sube,
+   cada vez más pequeño, hasta la altura del título (croquis de la clienta). Acaba sobre las cabezas de la clase. */
+.lado {
+  position: absolute; z-index: 0; top: 14px;
+  width: clamp(150px, 19vw, 320px); height: calc(100% - 14px - 2vh);
+  object-fit: contain; object-position: 50% 100%;
+}
+.lado-izq { left: 2vw; }
+.lado-der { right: 2vw; }
+
+/* ---------- Páginas interiores ---------- */
+.pagina { max-width: var(--ancho); margin: 0 auto; padding: 48px var(--margen) 96px; }
+.cabeza { padding: clamp(28px, 5vw, 56px); margin-bottom: 40px; animation: subir .5s var(--curva) backwards; }
+.cabeza h1 { font-size: clamp(40px, 6.4vw, 80px); }
+.cabeza p { margin: 18px 0 0; max-width: 52ch; font-size: clamp(17px, 1.6vw, 20px); }
+
+/* Cuatro opciones anchas: se abren al pinchar */
+.opciones { display: grid; gap: 14px; max-width: 900px; }
+.opcion { background: var(--blanco); border-radius: var(--radio); border: 2px solid var(--c); overflow: hidden; }
+.opcion summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 76px; padding: 18px 26px; background: var(--c);
+  font-size: 21px; font-weight: 600; cursor: pointer; list-style: none;
+}
+.opcion summary::-webkit-details-marker { display: none; }
+.opcion summary::after { content: "+"; font-size: 30px; font-weight: 300; line-height: 1; transition: transform .25s var(--curva); }
+.opcion[open] summary::after { transform: rotate(45deg); }
+.opcion summary:hover { filter: brightness(.97); }
+.opcion summary:focus-visible { outline-offset: -5px; }
+.opcion-cuerpo { padding: 24px 26px 28px; }
+.pendiente { margin: 0; padding: 28px; border: 2px dashed var(--raya); border-radius: 10px; color: var(--tinta-suave); text-align: center; }
+
+/* Lesson plan en imagen, con números que abren notas */
+.pista { max-width: 820px; margin: 0 auto 18px; color: var(--tinta-suave); }
+.lamina {
+  position: relative; max-width: 820px; margin: 0 auto;
+  background: var(--blanco); border-radius: 8px;
+  box-shadow: 0 1px 2px rgb(54 38 77 / .08), 0 24px 48px -28px rgb(54 38 77 / .4);
+}
+.lamina img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.punto { position: absolute; left: var(--x); top: var(--y); z-index: 1; }
+.punto[open] { z-index: 2; }
+.punto summary {
+  display: grid; place-items: center; width: 40px; height: 40px; margin: -20px 0 0 -20px;
+  background: var(--amarillo); border: 2px solid var(--tinta); border-radius: 50%;
+  box-shadow: 0 3px 0 var(--tinta);
+  font-weight: 700; cursor: pointer; list-style: none;
+  transition: transform .15s var(--curva), box-shadow .15s var(--curva);
+}
+.punto summary::-webkit-details-marker { display: none; }
+.punto summary:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--tinta); }
+.punto summary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
+.punto[open] summary { background: var(--tinta); color: #fff; }
+.nota {
+  position: absolute; top: 30px; left: -20px; width: min(280px, 66vw); margin: 0;
+  padding: 12px 16px; background: var(--amarillo); border: 2px solid var(--tinta); border-radius: 10px;
+  box-shadow: 0 6px 0 rgb(54 38 77 / .14);
+  font: 400 19px/1.3 var(--boli);
+  animation: nota .2s var(--curva);
+}
+.punto.izq .nota { left: auto; right: -20px; }
+@keyframes nota { from { opacity: 0; transform: translateY(-6px); } }
+.desliza { display: none; }
+
+/* Pie con los derechos. En la portada, que no se desplaza, va encima de la clase */
+.pie { padding: 8px var(--margen) 32px; text-align: center; color: var(--tinta-suave); font-size: 13px; }
+.inicio .pie {
+  position: absolute; bottom: 6px; left: 50%; z-index: 2; transform: translateX(-50%);
+  padding: 3px 10px; border-radius: 999px; background: rgb(255 255 255 / .7); font-size: 11px; white-space: nowrap;
+}
+
+/* ---------- Tamaños ---------- */
+@media (max-width: 640px) {
+  .titulo { padding-inline: 18px; font-size: 20px; }
+  .idioma { margin-left: 8px; font-size: 12px; }
+  .idioma span { padding: 5px 6px; }
+  .carpetas { display: grid; grid-template-columns: repeat(2, minmax(0, 150px)); justify-content: center; }
+  .carpetas a { width: 100%; aspect-ratio: 2 / 1; }
+  /* La clase, más grande que la pantalla para que se vea bien: se cortan un poco los alumnos de los extremos */
+  .aula { width: 150%; left: -25%; right: auto; margin: 0; }
+  .lado { top: 290px; width: 46vw; height: calc(100% - 270px - 62.5vw); }
+  /* La lámina se lee a buen tamaño y se desliza de lado; el hueco de abajo deja sitio a las notas */
+  .desliza { display: block; max-width: 820px; margin: -6px auto 12px; color: var(--tinta-suave); font-size: 15px; }
+  .lamina-marco { overflow-x: auto; margin: 0 calc(-1 * var(--margen)) -150px; padding: 0 var(--margen) 150px; }
+  .lamina { width: 680px; max-width: none; }
+  .opcion summary { padding: 16px 20px; font-size: 19px; }
+  .punto summary { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
