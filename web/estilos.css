@@ -73,16 +73,27 @@ a { color: inherit; }
 a.titulo:hover { opacity: .75; }
 
 /* Volver al inicio: una escuelita, a la izquierda del título */
-/* Con marco de botón, como la bandera, y al pasar el ratón dice adónde lleva («Inicio» / «Home», su aria-label) */
-.casa {
-  position: relative; grid-row: 1; grid-column: 1; justify-self: end; margin-right: 14px; width: 46px; height: 46px;
-  padding: 3px; border: 2px solid var(--tinta); border-radius: 10px; background: rgb(255 255 255 / .55);
+/* Como un botón 3D: la escuelita tiene su sombra en el suelo. Al pasar el ratón se eleva, se ilumina un poco y la
+   sombra se hace pequeña y suave, como si se separara del suelo; al pulsarla baja. Debajo dice adónde lleva
+   («Inicio» / «Home», su aria-label). */
+.casa { position: relative; grid-row: 1; grid-column: 1; justify-self: end; margin-right: 14px; width: 46px; height: 46px; }
+.casa svg {
+  position: relative; display: block; width: 100%; height: 100%;
+  filter: drop-shadow(0 2px 0 #C9A7D9); transition: transform .22s var(--curva), filter .22s;
 }
-.casa svg { display: block; width: 100%; height: 100%; transition: transform .22s var(--curva); }
-.casa:hover { background: var(--blanco); }
-.casa:hover svg { transform: translateY(-2px) rotate(-4deg); }
+.casa::before {
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: -5px; height: 7px; border-radius: 50%;
+  background: rgb(54 38 77 / .28); filter: blur(1.5px); transition: transform .22s var(--curva), opacity .22s;
+}
+.casa:hover svg, .casa:focus-visible svg {
+  transform: translateY(-6px);
+  filter: drop-shadow(0 2px 0 #C9A7D9) drop-shadow(0 0 7px rgb(255 236 170 / .95)) brightness(1.05);
+}
+.casa:hover::before, .casa:focus-visible::before { transform: scale(.7); opacity: .55; }
+.casa:active svg { transform: translateY(-1px); transition-duration: .08s; }
+.casa:active::before { transform: scale(.95); opacity: 1; }
 .casa::after {
-  content: attr(aria-label); position: absolute; top: calc(100% + 6px); left: 50%; translate: -50% -4px;
+  content: attr(aria-label); position: absolute; top: calc(100% + 8px); left: 50%; translate: -50% -4px;
   padding: 4px 9px; border-radius: 6px; background: var(--tinta); color: var(--blanco);
   font: 600 13px/1.2 var(--letra); white-space: nowrap; opacity: 0; pointer-events: none;
   transition: opacity .15s, translate .15s;
@@ -141,12 +152,10 @@ html[lang="en"] .bandera[data-para="es"], html[lang="es"] .bandera[data-para="en
 /* Al elegir un cajón, su carpeta sale entera, por encima de todo */
 .cajon.fuera { z-index: 3; }
 .cajon.fuera .frente { transform: translateY(6px) scale(1.05); }
-.cajon.fuera .mini { visibility: visible; transform: translateY(calc(-100% - 14px)); transition-duration: .34s; }
+.cajon.fuera .mini { visibility: visible; transform: translateY(-44px); transition-duration: .34s; }
 /* Al guardar la carpeta del apartado que dejas, su cajón se cierra */
 .cajon.cerrado .frente { transform: none; transition-duration: .2s; }
 
-/* La cabecera del apartado se esconde hasta que menu.js la saca del cajón (solo al llegar desde el menú) */
-.llegando .cabeza, .llegando .pagina > * { opacity: 0; }
 @keyframes subir { from { opacity: 0; transform: translateY(18px); } }
 
 /* ---------- Portada: una sola pantalla, sin desplazamiento ---------- */

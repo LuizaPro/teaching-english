@@ -192,8 +192,7 @@ function lado(semilla, izquierda, extra = 0, ancho = W, esc = Math.sqrt(ancho / 
       const cx = 46 * s + r() * (ancho - 92 * s);
       const cy = 600 - avance * 560 + (r() - 0.5) * 50;
       if (cy - 46 * s < 4 || puestos.every((o) => Math.hypot(o.cx - cx, o.cy - cy) > 44 * (o.s + s))) {
-        puestos.push({ cx, cy, s });
-        p.push(`<g transform="translate(${n(cx)} ${n(cy)}) rotate(${n((r() - 0.5) * 80)}) scale(${n(s)})">${OBJETOS[nombres[k % nombres.length]]}</g>`);
+        puestos.push({ cx, cy, s, giro: (r() - 0.5) * 80, tipo: nombres[k % nombres.length] });
         break;
       }
     }
@@ -208,8 +207,20 @@ function lado(semilla, izquierda, extra = 0, ancho = W, esc = Math.sqrt(ancho / 
       const hueco = Math.min(...puestos.map((o) => Math.hypot(o.cx - cx, o.cy - cy) / (o.s + s)));
       if (!mejor || hueco > mejor.hueco) mejor = { cx, cy, s, hueco };
     }
-    puestos.push(mejor);
-    p.push(`<g transform="translate(${n(mejor.cx)} ${n(mejor.cy)}) rotate(${n((r() - 0.5) * 80)}) scale(${n(mejor.s)})">${OBJETOS[nombres[(total + k) % nombres.length]]}</g>`);
+    puestos.push({ ...mejor, giro: (r() - 0.5) * 80, tipo: nombres[(total + k) % nombres.length] });
+  }
+  // Los objetos se repiten (hay más piezas que tipos), pero nunca cerca: si una pieza tiene otra igual a menos de
+  // SEPARACION, pasa a ser del tipo cuya pieza igual más cercana quede más lejos (sin pasar de dos de cada)
+  const SEPARACION = 0.32 * H;
+  const lejania = (o, tipo, hechos) => Math.min(Infinity, ...hechos.filter((h) => h.tipo === tipo).map((h) => Math.hypot(h.cx - o.cx, h.cy - o.cy)));
+  const hechos = [];
+  for (const o of puestos) {
+    if (lejania(o, o.tipo, hechos) < SEPARACION) {
+      const libres = nombres.filter((t) => hechos.filter((h) => h.tipo === t).length < 2);
+      o.tipo = libres.reduce((a, b) => (lejania(o, b, hechos) > lejania(o, a, hechos) ? b : a));
+    }
+    hechos.push(o);
+    p.push(`<g transform="translate(${n(o.cx)} ${n(o.cy)}) rotate(${n(o.giro)}) scale(${n(o.s)})">${OBJETOS[o.tipo]}</g>`);
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ancho} ${H}" width="${ancho}" height="${H}">${p.join("")}</svg>\n`;
 }

@@ -52,7 +52,7 @@ Están en `web/fuentes`, con licencia OFL.
 Están en `web/imagenes`:
 
 - `aula.svg`: la clase. Se ve entera, sin recortes: ocupa como mucho el 58 % del ancho y nunca sube hasta las carpetas.
-- `lado-izq.svg` y `lado-der.svg`: el laurel con el material escolar de cada lado. Son distintos a propósito, para que no se vean en espejo. Los dos llevan la misma cantidad de piezas (16 más 7 de relleno). En el ordenador salen también en los apartados, fijos a los lados en el hueco que deja el contenido (desde 1280 px de ancho); en el móvil, solo en la portada.
+- `lado-izq.svg` y `lado-der.svg`: el laurel con el material escolar de cada lado. Son distintos a propósito, para que no se vean en espejo. Los dos llevan la misma cantidad de piezas (16 más 7 de relleno). Hay más piezas que tipos de objeto, así que cada objeto sale como mucho dos veces por lado y las dos copias quedan lejos (al menos un tercio del alto, o lo más lejos posible), para que no parezca duplicado. En el ordenador salen también en los apartados, fijos a los lados en el hueco que deja el contenido (desde 1280 px de ancho); en el móvil, solo en la portada.
 
 **La profe se parece a Luiza.** Es una ilustración hecha con IA a partir de su foto, con su permiso:
 
@@ -78,8 +78,8 @@ Todo sale de `dibujos.cjs`. Para volver a generarlo: `node dibujos.cjs web/image
   - En el apartado abierto, su cajón está sacado y vacío: su carpeta es la que está abierta debajo.
   - Al cambiar de apartado, la carpeta abierta se encoge y vuelve a su cajón, el cajón se cierra y sale la otra.
   - En el móvil la carpeta elegida sale solo hasta media altura, para no tapar el cajón de arriba ni el título.
-  - Lo hace `web/menu.js` con animaciones de JavaScript (Web Animations), así que funciona en todos los navegadores. Las páginas llevan `?v=N` en el CSS y el JS: al cambiarlos, se sube el número en las cinco páginas para que nadie vea una mezcla de versión vieja y nueva.
-- **Inicio** (`.casa`): una escuelita en colores pastel a la izquierda del título, en todas las páginas, con marco de botón como la bandera. Al pasar el ratón sale un letrero «Inicio» / «Home» debajo (su `aria-label`). Vuelve a la portada; el enlace es el dibujo, no la palabra.
+  - Lo hace `web/menu.js` con animaciones de JavaScript (Web Animations), así que funciona en todos los navegadores. **Al cambiar de apartado la página no se recarga** (a Luiza le molestaba el parpadeo): menu.js pide la página nueva, cambia solo el contenido y deja la cabecera, el pie y el laurel de los lados como están; la dirección del navegador y «atrás» funcionan igual. Si algo falla, abre la página como siempre. Las páginas llevan `?v=N` en el CSS y el JS: al cambiarlos, se sube el número en las cinco páginas para que nadie vea una mezcla de versión vieja y nueva.
+- **Inicio** (`.casa`): una escuelita en colores pastel a la izquierda del título, en todas las páginas, sin marco. Parece un botón 3D: tiene su sombra en el suelo; al pasar el ratón se eleva, se ilumina un poco y la sombra se hace pequeña, y al pulsarla baja. Debajo sale un letrero «Inicio» / «Home» (su `aria-label`). Vuelve a la portada; el enlace es el dibujo, no la palabra.
 - **Idioma** (`.idioma`): una bandera en colores pastel (España o Reino Unido), en el ordenador y en el móvil. Enseña el idioma al que se cambia al pulsarla y gira al hacerlo.
 - **Título**: dos renglones, «LINGÜÍSTICA APLICADA» grande y «A LA ENSEÑANZA DEL INGLÉS» debajo, más pequeño y espaciado, en el ordenador y en el móvil. Por eso el título va en dos `<span>`.
 - **Opciones** (`.opcion`): los cuatro rectángulos anchos de Theory y Personal interpretation. Se abren al pinchar.
