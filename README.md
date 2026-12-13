@@ -4,7 +4,7 @@ Web con un inicio y cuatro apartados: Theory, Personal interpretation, Common mi
 
 Es de Luiza, con todos los derechos reservados: ver `LICENSE`. Las fuentes llevan su propia licencia (SIL OFL 1.1) en `web/fuentes`.
 
-El inicio cabe en una pantalla y no se desplaza: arriba están el título y el menú de carpetas, y abajo un dibujo de la clase. El menú se repite en cada apartado.
+El inicio cabe en una pantalla y no se desplaza: arriba están el título y el menú, una cajonera con un cajón por apartado, y abajo un dibujo de la clase. El menú se repite en cada apartado.
 
 Está en inglés y en español. El botón ES · EN, junto al título, cambia de idioma, y la web recuerda el que se eligió. El texto en inglés está en el HTML y el español va en los atributos `data-es` (y `data-es-alt` y `data-es-label` para imágenes y etiquetas); lo cambia `web/idioma.js`. Al añadir texto nuevo, hay que ponerle también su `data-es`.
 

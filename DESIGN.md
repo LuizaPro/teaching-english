@@ -30,7 +30,8 @@ Los ha elegido ella. El orden de los apartados no cambia (Theory, Personal inter
 | Common mistakes | verde `#B9E4C2` | `--verde` |
 | Lesson plan | azul pastel `#8DB6E6`, el de la camiseta del niño rubio de la clase (antes era amarillo) | `--azul` |
 | Notas y números de la lámina | amarillo `#FBE38C` | `--amarillo` |
-| Cajones del archivador | madera clara `#E8CFA6`, como los pupitres | — |
+| Cajonera del menú | mueble `#C9A577`, frente de los cajones `#E8CFA6` (madera clara, como los pupitres), hueco `#6E5236` | — |
+| Etiquetas de pizarra | verde pizarra `#33473F`; el nombre va con tiza del color de su apartado | — |
 | Texto | ciruela `#36264D` | `--tinta` |
 | Título | negro `#111` (prueba suya; puede cambiar) | — |
 | Texto suave | `#5E5175` | `--tinta-suave` |
@@ -42,7 +43,7 @@ No se añaden más colores. Si hace falta uno, se decide aquí primero.
 Están en `web/fuentes`, con licencia OFL.
 
 - **Lexend** para todo. Se diseñó para que leer cueste menos, y encaja en una web de enseñanza.
-- **Kalam** solo para las notas que aparecen sobre el lesson plan, como si estuvieran escritas a mano.
+- **Kalam** para lo que parece escrito a mano: las notas sobre el lesson plan y los nombres de los cajones, escritos con tiza.
 
 ## Dibujos
 
@@ -68,11 +69,15 @@ Todo sale de `dibujos.cjs`. Para volver a generarlo: `node dibujos.cjs web/image
 ## Piezas
 
 - **Carpeta** (`.carpeta`): el rectángulo pastel con su pestaña. Se usa en el menú y en la cabecera de cada apartado.
-- **Archivador** (`.carpetas`): el menú. Cada apartado es un cajón de madera clara con su tirador, y la carpeta asoma por arriba.
-  - Al pasar el ratón la carpeta sube; al pulsarla sale del cajón y se convierte en la cabecera del apartado.
-  - En el apartado abierto, su cajón está sacado y el hueco de la carpeta queda en línea discontinua: la carpeta es la que está abierta debajo.
-  - Al cambiar de apartado, la carpeta abierta vuelve a su cajón y sale la otra. Lo hacen las transiciones entre páginas del navegador (`@view-transition`); donde no existen, la página cambia sin más.
-- **Inicio** (`.casa`): una escuelita en colores pastel a la izquierda del título, solo en los apartados. Vuelve a la portada; no lleva la palabra «home».
+- **Cajonera** (`.carpetas`): el menú, como la cajonera de la mesa de la profe. Cada apartado es un cajón (`.cajon`) con su tirador y una etiqueta de pizarra con el nombre escrito con tiza (`.tiza`). Dentro de cada cajón hay una carpeta pequeña (`.mini`) que no se ve hasta que se abre.
+  - En el ordenador, al pasar el ratón el cajón se abre un poco y asoma la carpeta; si el ratón pasa por la carpeta, se levanta un poco más.
+  - En el móvil no hay ratón: las pestañas de las carpetas asoman siempre un poco.
+  - Al pulsar un cajón, su carpeta sale y, en la página nueva, baja por detrás de la cajonera y se abre hasta ser la cabecera del apartado (`.cabeza`).
+  - En el apartado abierto, su cajón está sacado y vacío: su carpeta es la que está abierta debajo.
+  - Al cambiar de apartado, la carpeta abierta se encoge y vuelve a su cajón, el cajón se cierra y sale la otra.
+  - En el móvil la carpeta elegida sale solo hasta media altura, para no tapar el cajón de arriba ni el título.
+  - Lo hace `web/menu.js` con animaciones de JavaScript (Web Animations), así que funciona en todos los navegadores. Las páginas llevan `?v=N` en el CSS y el JS: al cambiarlos, se sube el número en las cinco páginas para que nadie vea una mezcla de versión vieja y nueva.
+- **Inicio** (`.casa`): una escuelita en colores pastel a la izquierda del título, en todas las páginas. Vuelve a la portada; no lleva la palabra «home».
 - **Idioma** (`.idioma`): en el ordenador, la pastilla ES · EN. En el móvil, una bandera en colores pastel (España o Reino Unido) que enseña el idioma al que se cambia al tocarla y gira al hacerlo.
 - **Título en el móvil**: dos renglones, «LINGÜÍSTICA APLICADA» grande y «A LA ENSEÑANZA DEL INGLÉS» debajo, más pequeño y espaciado. Por eso el título va en dos `<span>`.
 - **Opciones** (`.opcion`): los cuatro rectángulos anchos de Theory y Personal interpretation. Se abren al pinchar.
@@ -80,7 +85,7 @@ Todo sale de `dibujos.cjs`. Para volver a generarlo: `node dibujos.cjs web/image
 
 ## Movimiento
 
-- Al cargar, las carpetas y la clase suben una vez.
-- Las carpetas se levantan al pasar el ratón y salen del cajón al elegirlas.
+- Al cargar la portada, la clase sube una vez.
+- Los cajones se abren al pasar el ratón y la carpeta sale al elegirlos (ver Cajonera).
 - Los números se hunden al pulsarlos.
 - Con «reducir movimiento» activado no se mueve nada.

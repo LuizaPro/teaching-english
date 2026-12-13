@@ -65,7 +65,7 @@ a { color: inherit; }
 }
 a.titulo:hover { opacity: .75; }
 
-/* Volver al inicio: una escuelita, a la izquierda del título (solo en los apartados) */
+/* Volver al inicio: una escuelita, a la izquierda del título */
 .casa { grid-row: 1; grid-column: 1; justify-self: end; margin-right: 14px; width: 46px; height: 46px; transition: transform .22s var(--curva); }
 .casa svg { display: block; width: 100%; height: 100%; }
 .casa:hover { transform: translateY(-4px) rotate(-4deg); }
@@ -85,43 +85,52 @@ html[lang="es"] .idioma [lang="es"], html[lang="en"] .idioma [lang="en"] { backg
 .idioma.gira .bandera { animation: giro .4s var(--curva); }
 @keyframes giro { from { transform: rotateY(90deg); } }
 
-/* ---------- Menú: un archivador con un cajón por apartado. La carpeta asoma y sale al elegirla ---------- */
-.carpetas { display: flex; justify-content: center; gap: 30px 16px; margin: 28px 0 8px; padding: 0; list-style: none; }
-.carpetas li { position: relative; }
-/* Frente del cajón, de madera clara como los pupitres, y su tirador */
-.carpetas li::after {
-  content: ""; position: absolute; z-index: 1; left: -6px; right: -6px; bottom: -8px; height: 42%;
-  background: #E8CFA6; border-radius: 6px; box-shadow: inset 0 -5px 0 #DCC094;
-  pointer-events: none; transition: transform .25s var(--curva);
+/* ---------- Menú: la cajonera de la profe. Un cajón por apartado, con su nombre escrito con tiza ----------
+   Al pasar el ratón el cajón se abre y asoma la carpeta; al elegirlo, la carpeta sale entera (menu.js)
+   y en la página nueva se abre hasta ser la cabecera del apartado. */
+.carpetas {
+  display: flex; justify-content: center; gap: 10px; width: fit-content; margin: 40px auto 6px; padding: 10px 12px 13px;
+  list-style: none; background: #C9A577; border-radius: 12px; box-shadow: 0 4px 0 #B08A5E;
 }
-.carpetas li::before {
-  content: ""; position: absolute; z-index: 2; left: 50%; bottom: calc(21% - 10px); width: 32%; height: 7px; margin-left: -16%;
-  background: #B9976B; border-radius: 4px; pointer-events: none; transition: transform .25s var(--curva);
+/* El hueco del cajón (oscuro) con la carpeta dentro y el frente delante */
+.cajon {
+  position: relative; display: block; width: clamp(140px, 11.5vw, 168px); height: 72px;
+  background: #6E5236; border-radius: 7px; color: var(--tinta); text-decoration: none;
 }
-.carpetas a {
-  display: flex; align-items: flex-start; width: clamp(120px, 11vw, 148px); aspect-ratio: 3 / 2; padding: 10px 12px;
-  color: var(--tinta); text-decoration: none; text-align: left;
-  font-size: 14.5px; font-weight: 600; line-height: 1.15;
-  transition: transform .22s var(--curva);
+.cajon .mini { position: absolute; z-index: 0; left: 10%; right: 10%; bottom: 10px; height: 68%; transition: transform .3s var(--curva); }
+.cajon .frente {
+  position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: #E8CFA6; border-radius: 7px; box-shadow: inset 0 -4px 0 #DCC094;
+  transition: transform .3s var(--curva);
 }
-.carpetas a:hover, .carpetas a:focus-visible { transform: translateY(-12px); }
-.carpetas a:active { transform: translateY(-22px); }
-/* El apartado abierto: su cajón está sacado y la carpeta no está dentro, porque es la que hay abierta debajo */
-.carpetas a[aria-current="page"] { background: none; color: var(--tinta-suave); outline: 2px dashed rgb(54 38 77 / .3); outline-offset: -2px; transform: none; }
-.carpetas li:has(a[aria-current="page"])::after { transform: translateY(5px) scale(1.05); }
-.carpetas li:has(a[aria-current="page"])::before { transform: translateY(6px); }
+.cajon .frente::after { content: ""; width: 30%; height: 6px; border-radius: 3px; background: #B9976B; } /* tirador */
+/* Etiqueta de pizarra con el nombre escrito a mano, con tiza del color del apartado */
+.tiza {
+  display: flex; align-items: center; justify-content: center; width: 86%; min-height: 2.5em; padding: 2px 6px;
+  background: #33473F; border: 2px solid #C49F70; border-radius: 4px;
+  color: var(--c); font: 700 15px/1.1 var(--boli); text-align: center; text-shadow: 0 0 1px currentColor;
+}
+@media (hover: hover) {
+  .cajon:hover .frente { transform: translateY(3px) scale(1.035); }
+  .cajon:hover .mini { transform: translateY(-26px); }
+  .cajon .mini:hover { transform: translateY(-38px); }
+}
+/* En el móvil no hay ratón: las carpetas asoman un poco siempre, para que se vea que hay algo dentro */
+@media (hover: none) { .cajon:not([aria-current]) .mini { transform: translateY(-11px); } }
+.cajon:focus-visible { outline-offset: 5px; }
+.cajon:focus-visible .mini { transform: translateY(-26px); }
+/* El apartado que estás viendo: su cajón está abierto y vacío, porque su carpeta es la que está abierta debajo */
+.cajon[aria-current] .frente { transform: translateY(6px) scale(1.05); }
+.cajon[aria-current] .mini { visibility: hidden; }
+/* Al elegir un cajón, su carpeta sale entera, por encima de todo */
+.cajon.fuera { z-index: 3; }
+.cajon.fuera .frente { transform: translateY(6px) scale(1.05); }
+.cajon.fuera .mini { visibility: visible; transform: translateY(calc(-100% - 14px)); transition-duration: .34s; }
+/* Al guardar la carpeta del apartado que dejas, su cajón se cierra */
+.cajon.cerrado .frente { transform: none; transition-duration: .2s; }
 
-/* Al cambiar de página, la carpeta elegida sale del cajón y se convierte en la cabecera del apartado;
-   la que estaba abierta vuelve al suyo. Donde el navegador no lo admite, la página cambia sin más. */
-@view-transition { navigation: auto; }
-.carpetas a[href^="theory"], [data-seccion="theory"] .cabeza { view-transition-name: c-theory; }
-.carpetas a[href^="personal"], [data-seccion="interpretation"] .cabeza { view-transition-name: c-interpretation; }
-.carpetas a[href^="common"], [data-seccion="mistakes"] .cabeza { view-transition-name: c-mistakes; }
-.carpetas a[href^="lesson"], [data-seccion="lesson-plan"] .cabeza { view-transition-name: c-lesson-plan; }
-.carpetas a[aria-current="page"] { view-transition-name: none; }
-::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-@supports (view-transition-name: none) { .cabeza, .carpetas li { animation: none !important; } }
-.carpetas li { animation: subir .55s var(--curva) backwards; animation-delay: calc(var(--i) * 70ms + 60ms); }
+/* La cabecera del apartado se esconde hasta que menu.js la saca del cajón (solo al llegar desde el menú) */
+.llegando .cabeza, .llegando .pagina > * { opacity: 0; }
 @keyframes subir { from { opacity: 0; transform: translateY(18px); } }
 
 /* ---------- Portada: una sola pantalla, sin desplazamiento ---------- */
@@ -146,7 +155,7 @@ html:has(> body.inicio) { overflow: hidden; }
 
 /* ---------- Páginas interiores ---------- */
 .pagina { max-width: var(--ancho); margin: 0 auto; padding: 48px var(--margen) 96px; }
-.cabeza { padding: clamp(28px, 5vw, 56px); margin-bottom: 40px; animation: subir .5s var(--curva) backwards; }
+.cabeza { padding: clamp(28px, 5vw, 56px); margin-bottom: 40px; transform-origin: 0 0; }
 .cabeza h1 { font-size: clamp(40px, 6.4vw, 80px); }
 .cabeza p { margin: 18px 0 0; max-width: 52ch; font-size: clamp(17px, 1.6vw, 20px); }
 
@@ -218,8 +227,12 @@ html:has(> body.inicio) { overflow: hidden; }
   .idioma span { display: none; }
   html[lang="en"] .bandera[data-para="es"], html[lang="es"] .bandera[data-para="en"] { display: block; }
   /* Carpetas pequeñas en el centro, para que quepan el laurel y el material a los lados, como en el ordenador */
-  .carpetas { display: grid; grid-template-columns: repeat(2, 116px); justify-content: center; gap: 30px 14px; margin-top: 26px; }
-  .carpetas a { width: 100%; padding: 7px 8px; font-size: 11.5px; }
+  .carpetas { display: grid; grid-template-columns: repeat(2, auto); gap: 16px 8px; margin: 26px auto 4px; padding: 8px 8px 11px; }
+  .cajon { width: 112px; height: 58px; }
+  .cajon .frente { gap: 4px; }
+  .tiza { width: 92%; padding: 1px 3px; font-size: 12.5px; text-shadow: none; }
+  /* La carpeta elegida sale solo hasta media altura: entera taparía el cajón de arriba o el título */
+  .cajon.fuera .mini { transform: translateY(-28px); }
   /* La clase, más grande que la pantalla para que se vea bien: se cortan un poco los alumnos de los extremos */
   .aula { width: 170%; left: -35%; right: auto; margin: 0; }
   /* Laurel y material en columnas estrechas a los lados (lado-*-movil.svg); si falta alto, se recorta por arriba */
@@ -235,6 +248,5 @@ html:has(> body.inicio) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

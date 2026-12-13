@@ -9,6 +9,7 @@ const puerto = Number(process.env.PORT) || 4475;
 const tipos = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
   '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
@@ -22,7 +23,8 @@ createServer(async (peticion, respuesta) => {
     const fichero = normalize(join(raiz, ruta));
     if (!fichero.startsWith(raiz)) throw new Error('fuera de web/');
     const datos = await readFile(fichero);
-    respuesta.writeHead(200, { 'content-type': tipos[extname(fichero)] ?? 'application/octet-stream' });
+    // no-cache: al recargar se ve siempre lo último
+    respuesta.writeHead(200, { 'content-type': tipos[extname(fichero)] ?? 'application/octet-stream', 'cache-control': 'no-cache' });
     respuesta.end(datos);
   } catch {
     respuesta.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
