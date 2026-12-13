@@ -1,4 +1,4 @@
-// Botón ES · EN. El texto de la página está en inglés; la versión en español va en data-es (y en data-es-alt
+// Botón de idioma (ES · EN en el ordenador, una bandera en el móvil). El texto de la página está en inglés; la versión en español va en data-es (y en data-es-alt
 // y data-es-label para el texto alternativo de las imágenes y las etiquetas). El idioma elegido se recuerda.
 function poner(idioma) {
   document.documentElement.lang = idioma;
@@ -21,5 +21,10 @@ document.querySelector('.idioma').addEventListener('click', () => {
   const nuevo = document.documentElement.lang === 'es' ? 'en' : 'es';
   localStorage.setItem('idioma', nuevo);
   poner(nuevo);
+  // La bandera del móvil gira al cambiar
+  const boton = document.querySelector('.idioma');
+  boton.classList.remove('gira');
+  void boton.offsetWidth;
+  boton.classList.add('gira');
 });
 if (localStorage.getItem('idioma') === 'es') poner('es');

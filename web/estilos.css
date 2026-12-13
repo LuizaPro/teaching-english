@@ -14,7 +14,8 @@
   --naranja: #FDBB86;
   --verde: #B9E4C2;
   --rojo: #F4A0A0;
-  --amarillo: #FBE38C;
+  --amarillo: #FBE38C;    /* notas y números de la lámina */
+  --azul: #8DB6E6;        /* Lesson plan: el azul de la camiseta del niño rubio de la clase */
 
   --letra: "Lexend", "Segoe UI", sans-serif;
   --boli: "Kalam", "Segoe Print", cursive;
@@ -29,7 +30,7 @@
 [data-seccion="theory"] { --c: var(--naranja); }
 [data-seccion="interpretation"] { --c: var(--verde); }
 [data-seccion="mistakes"] { --c: var(--rojo); }
-[data-seccion="lesson-plan"] { --c: var(--amarillo); }
+[data-seccion="lesson-plan"] { --c: var(--azul); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -74,18 +75,47 @@ a.titulo:hover { opacity: .75; }
 .idioma:hover { background: var(--blanco); }
 .idioma span { padding: 6px 9px; border-radius: 999px; }
 html[lang="es"] .idioma [lang="es"], html[lang="en"] .idioma [lang="en"] { background: var(--tinta); color: var(--blanco); }
-.carpetas { display: flex; justify-content: center; gap: 30px 16px; margin: 28px 0 0; padding: 0; list-style: none; }
+/* En el móvil el botón es una bandera en colores pastel: la del idioma al que se cambia al tocarla */
+.bandera { display: none; width: 38px; height: 25.3px; }
+.idioma.gira .bandera { animation: giro .4s var(--curva); }
+@keyframes giro { from { transform: rotateY(90deg); } }
+
+/* ---------- Menú: un archivador con un cajón por apartado. La carpeta asoma y sale al elegirla ---------- */
+.carpetas { display: flex; justify-content: center; gap: 30px 16px; margin: 28px 0 8px; padding: 0; list-style: none; }
+.carpetas li { position: relative; }
+/* Frente del cajón, de madera clara como los pupitres, y su tirador */
+.carpetas li::after {
+  content: ""; position: absolute; z-index: 1; left: -6px; right: -6px; bottom: -8px; height: 42%;
+  background: #E8CFA6; border-radius: 6px; box-shadow: inset 0 -5px 0 #DCC094;
+  pointer-events: none; transition: transform .25s var(--curva);
+}
+.carpetas li::before {
+  content: ""; position: absolute; z-index: 2; left: 50%; bottom: calc(21% - 10px); width: 32%; height: 7px; margin-left: -16%;
+  background: #B9976B; border-radius: 4px; pointer-events: none; transition: transform .25s var(--curva);
+}
 .carpetas a {
-  display: flex; align-items: flex-end; width: clamp(120px, 11vw, 148px); aspect-ratio: 3 / 2; padding: 10px 12px;
+  display: flex; align-items: flex-start; width: clamp(120px, 11vw, 148px); aspect-ratio: 3 / 2; padding: 10px 12px;
   color: var(--tinta); text-decoration: none; text-align: left;
   font-size: 14.5px; font-weight: 600; line-height: 1.15;
   transition: transform .22s var(--curva);
 }
-.carpetas a:hover { transform: translateY(-5px); }
-.carpetas a[aria-current="page"]::after {
-  content: ""; position: absolute; left: 12px; right: 12px; bottom: -11px;
-  height: 4px; border-radius: 2px; background: var(--tinta);
-}
+.carpetas a:hover, .carpetas a:focus-visible { transform: translateY(-12px); }
+.carpetas a:active { transform: translateY(-22px); }
+/* El apartado abierto: su cajón está sacado y la carpeta no está dentro, porque es la que hay abierta debajo */
+.carpetas a[aria-current="page"] { background: none; color: var(--tinta-suave); outline: 2px dashed rgb(54 38 77 / .3); outline-offset: -2px; transform: none; }
+.carpetas li:has(a[aria-current="page"])::after { transform: translateY(5px) scale(1.05); }
+.carpetas li:has(a[aria-current="page"])::before { transform: translateY(6px); }
+
+/* Al cambiar de página, la carpeta elegida sale del cajón y se convierte en la cabecera del apartado;
+   la que estaba abierta vuelve al suyo. Donde el navegador no lo admite, la página cambia sin más. */
+@view-transition { navigation: auto; }
+.carpetas a[href^="theory"], [data-seccion="theory"] .cabeza { view-transition-name: c-theory; }
+.carpetas a[href^="personal"], [data-seccion="interpretation"] .cabeza { view-transition-name: c-interpretation; }
+.carpetas a[href^="common"], [data-seccion="mistakes"] .cabeza { view-transition-name: c-mistakes; }
+.carpetas a[href^="lesson"], [data-seccion="lesson-plan"] .cabeza { view-transition-name: c-lesson-plan; }
+.carpetas a[aria-current="page"] { view-transition-name: none; }
+::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+@supports (view-transition-name: none) { .cabeza, .carpetas li { animation: none !important; } }
 .carpetas li { animation: subir .55s var(--curva) backwards; animation-delay: calc(var(--i) * 70ms + 60ms); }
 @keyframes subir { from { opacity: 0; transform: translateY(18px); } }
 
@@ -173,17 +203,21 @@ html:has(> body.inicio) { overflow: hidden; }
 /* ---------- Tamaños ---------- */
 @media (max-width: 640px) {
   /* El título entre dos columnas iguales, para que quede centrado con el botón al lado */
-  .cabecera { grid-template-columns: 66px 1fr 66px; }
-  .titulo { max-width: none; margin: 0 4px; padding: 0; font-size: 17px; }
-  .idioma { margin-left: 0; justify-self: end; font-size: 12px; }
-  .idioma span { padding: 5px 6px; }
+  .cabecera { grid-template-columns: 46px 1fr 46px; }
+  /* El título, en dos renglones: lo principal grande y el resto debajo, más pequeño y espaciado */
+  .titulo { max-width: none; margin: 0 4px; padding: 0; font-size: 4.3vw; line-height: 1.2; }
+  .titulo span { display: block; white-space: nowrap; }
+  .titulo span + span { margin-top: 3px; font-size: 2.85vw; font-weight: 600; letter-spacing: .07em; }
+  .idioma { margin-left: 0; justify-self: end; padding: 0; overflow: hidden; border-radius: 8px; background: none; }
+  .idioma span { display: none; }
+  html[lang="en"] .bandera[data-para="es"], html[lang="es"] .bandera[data-para="en"] { display: block; }
   /* Carpetas pequeñas en el centro, para que quepan el laurel y el material a los lados, como en el ordenador */
-  .carpetas { display: grid; grid-template-columns: repeat(2, 116px); justify-content: center; gap: 22px 10px; margin-top: 24px; }
+  .carpetas { display: grid; grid-template-columns: repeat(2, 116px); justify-content: center; gap: 30px 14px; margin-top: 26px; }
   .carpetas a { width: 100%; padding: 7px 8px; font-size: 11.5px; }
   /* La clase, más grande que la pantalla para que se vea bien: se cortan un poco los alumnos de los extremos */
   .aula { width: 170%; left: -35%; right: auto; margin: 0; }
   /* Laurel y material en columnas estrechas a los lados (lado-*-movil.svg); si falta alto, se recorta por arriba */
-  .lado { top: 84px; width: calc(50% - 128px); height: calc(100% - 84px - 70.8vw + 16px); object-fit: cover; }
+  .lado { top: 70px; width: calc(50% - 128px); height: calc(100% - 70px - 70.8vw + 16px); object-fit: cover; }
   .lado-izq { left: 4px; }
   .lado-der { right: 4px; }
   /* La lámina se lee a buen tamaño y se desliza de lado; el hueco de abajo deja sitio a las notas */
@@ -195,5 +229,6 @@ html:has(> body.inicio) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
