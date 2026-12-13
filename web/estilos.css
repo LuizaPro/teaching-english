@@ -34,12 +34,12 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-/* Fondo: degradado de arriba abajo, blanco arriba y el lila de Luiza abajo.
+/* Fondo: degradado de arriba abajo, blanco arriba, el lila de Luiza a media altura y un lila más intenso abajo.
    Fijo a la pantalla, para que en las páginas largas no se estire. */
-html { background: var(--lila); }
+html { background: #D3BDEC; }
 body {
   margin: 0; min-height: 100vh; color: var(--tinta); font: 400 17px/1.6 var(--letra);
-  background: linear-gradient(to bottom, #FFFFFF, var(--lila)) fixed;
+  background: linear-gradient(to bottom, #FFFFFF 0%, var(--lila) 55%, #D3BDEC 100%) fixed;
 }
 h1, h2 { margin: 0; font-weight: 700; line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
 p { margin: 0 0 1em; text-wrap: pretty; }
