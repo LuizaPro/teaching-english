@@ -25,7 +25,7 @@ Los ha elegido ella. El orden de los apartados no cambia (Theory, Personal inter
 
 | Uso | Color | Variable |
 |---|---|---|
-| Fondo de todas las páginas | lila pastel `#E6DAF4` («es mi página, entonces es lila») | `--lila` |
+| Fondo de todas las páginas | lila pastel `#E6DAF4` («es mi página, entonces es lila»), en degradado suave en diagonal: casi blanco `#FCFAFE` arriba a la izquierda y el lila abajo a la derecha (pedido de Luiza, 13-12-2026); fijo a la pantalla | `--lila` |
 | Theory | rojo `#F4A0A0` | `--rojo` |
 | Personal interpretation | naranja `#FDBB86` | `--naranja` |
 | Common mistakes | verde `#B9E4C2` | `--verde` |
