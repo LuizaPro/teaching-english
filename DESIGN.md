@@ -4,7 +4,7 @@ Sale de los croquis de Luiza. Esta es la tercera versión, con los retoques que 
 
 ## Estructura
 
-- Arriba, en el centro, el título «Teaching English», pequeño y dentro de un recuadro.
+- Arriba, en el centro, el título dentro de un recuadro: «Applied Linguistics for English Language Teaching» en inglés y «Lingüística aplicada a la enseñanza del inglés» en español.
 - Pegado a la derecha del título está el botón ES · EN, que cambia la web entre inglés y español. Va ahí y no en la esquina para no tapar el material escolar del lado derecho.
 - Debajo, el menú: cuatro carpetas pequeñas, cada una con su pestaña. Es el mismo en todas las páginas.
 - La portada ocupa una sola pantalla y no se desplaza: solo sirve para ver dónde pinchar.
@@ -15,6 +15,7 @@ Sale de los croquis de Luiza. Esta es la tercera versión, con los retoques que 
   - Son variados: piel de clara a muy oscura, pelo de distintos colores y peinados, y camisetas de siete colores (rosa, verde agua, azul claro, azul, morado, naranja y amarillo).
   - Todo va en proporción: la profe, que está más lejos, se ve algo más pequeña que los alumnos.
   - No hay manzanas, porque son «muy americano».
+- En el móvil la portada tampoco se desplaza (la página está fija a la pantalla). Las carpetas son más pequeñas y el laurel y el material van en dos columnas estrechas a los lados, como en el ordenador (`lado-izq-movil.svg` y `lado-der-movil.svg`). La clase ocupa más que el ancho de la pantalla, así que se cortan un poco los alumnos de los extremos.
 - En los apartados sí se puede bajar.
 
 ## Colores

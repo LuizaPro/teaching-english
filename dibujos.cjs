@@ -173,18 +173,20 @@ function azar(semilla) {
 // Columna de un lado: la rama de laurel abajo, apuntando hacia fuera, y el material saliendo de ella hasta arriba,
 // cada vez más pequeño y colocado a lo loco
 const W = 300, H = 780;
-function lado(semilla, izquierda, extra = 0) {
+// ancho < W da la versión estrecha del móvil: todo más pequeño en la misma proporción (con ancho = W sale igual que siempre)
+function lado(semilla, izquierda, extra = 0, ancho = W, esc = Math.sqrt(ancho / W)) {
   const r = azar(semilla);
-  const x = (v) => (izquierda ? v : W - v);
-  const p = [laurel([x(250), 765], [x(150), 735], [x(28), 560], 64)];
+  const f = ancho / W;
+  const x = (v) => (izquierda ? v : ancho - v);
+  const p = [laurel([x(250 * f), 765], [x(150 * f), 735], [x(28 * f), 560], 64 * esc)];
   const nombres = Object.keys(OBJETOS).sort(() => r() - 0.5);
   const puestos = [];
   const total = 16;
   for (let k = 0; k < total; k++) {
     const avance = k / (total - 1);
-    const s = 0.95 - 0.5 * avance;
+    const s = (0.95 - 0.5 * avance) * esc;
     for (let intento = 0; intento < 60; intento++) {
-      const cx = 46 * s + r() * (W - 92 * s);
+      const cx = 46 * s + r() * (ancho - 92 * s);
       const cy = 600 - avance * 560 + (r() - 0.5) * 50;
       if (cy - 46 * s < 4 || puestos.every((o) => Math.hypot(o.cx - cx, o.cy - cy) > 44 * (o.s + s))) {
         puestos.push({ cx, cy, s });
@@ -198,18 +200,20 @@ function lado(semilla, izquierda, extra = 0) {
     let mejor = null;
     for (let intento = 0; intento < 200; intento++) {
       const cy = 30 + r() * 530;
-      const s = 0.95 - 0.5 * Math.min(1, Math.max(0, (600 - cy) / 560));
-      const cx = 46 * s + r() * (W - 92 * s);
+      const s = (0.95 - 0.5 * Math.min(1, Math.max(0, (600 - cy) / 560))) * esc;
+      const cx = 46 * s + r() * (ancho - 92 * s);
       const hueco = Math.min(...puestos.map((o) => Math.hypot(o.cx - cx, o.cy - cy) / (o.s + s)));
       if (!mejor || hueco > mejor.hueco) mejor = { cx, cy, s, hueco };
     }
     puestos.push(mejor);
     p.push(`<g transform="translate(${n(mejor.cx)} ${n(mejor.cy)}) rotate(${n((r() - 0.5) * 80)}) scale(${n(mejor.s)})">${OBJETOS[nombres[(total + k) % nombres.length]]}</g>`);
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${p.join("")}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ancho} ${H}" width="${ancho}" height="${H}">${p.join("")}</svg>\n`;
 }
 
 fs.writeFileSync(dir + "/aula.svg", aula());
 fs.writeFileSync(dir + "/lado-izq.svg", lado(7, true, 7));
 fs.writeFileSync(dir + "/lado-der.svg", lado(23, false));
+fs.writeFileSync(dir + "/lado-izq-movil.svg", lado(7, true, 4, 110, 0.72));
+fs.writeFileSync(dir + "/lado-der-movil.svg", lado(23, false, 4, 110, 0.72));
 console.log("ok");
