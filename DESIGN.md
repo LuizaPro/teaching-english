@@ -30,7 +30,8 @@ Los ha elegido ella. El orden de los apartados no cambia (Theory, Personal inter
 | Personal interpretation | naranja `#FDBB86` | `--naranja` |
 | Common mistakes | verde `#B9E4C2` | `--verde` |
 | Lesson plan | azul pastel `#8DB6E6`, el de la camiseta del niño rubio de la clase (antes era amarillo) | `--azul` |
-| Notas y números de la lámina | amarillo `#FBE38C` | `--amarillo` |
+| Notas de la lámina | amarillo `#FBE38C` | `--amarillo` |
+| Números de la lámina | el color del apartado (azul en Lesson plan), pedido de Luiza | `--c` |
 | Cajonera del menú | mueble `#C9A577`, frente de los cajones `#E8CFA6` (madera clara, como los pupitres), hueco `#6E5236` | — |
 | Etiquetas de pizarra | verde pizarra `#33473F`; el nombre va con tiza del color de su apartado | — |
 | Texto | ciruela `#36264D` | `--tinta` |
@@ -83,7 +84,7 @@ Todo sale de `dibujos.cjs`. Para volver a generarlo: `node dibujos.cjs web/image
 - **Idioma** (`.idioma`): una bandera en colores pastel (España o Reino Unido), en el ordenador y en el móvil. Enseña el idioma al que se cambia al pulsarla y gira al hacerlo.
 - **Título**: dos renglones, «LINGÜÍSTICA APLICADA» grande y «A LA ENSEÑANZA DEL INGLÉS» debajo, más pequeño y espaciado, en el ordenador y en el móvil. Por eso el título va en dos `<span>`.
 - **Opciones** (`.opcion`): los cuatro rectángulos anchos de Theory y Personal interpretation. Se abren al pinchar.
-- **Lámina con notas** (`.lamina` y `.punto`): una imagen con números que abren notas. Está en Lesson plan.
+- **Lámina con notas** (`.lamina` y `.punto`): una imagen con números que abren notas. Está en Lesson plan. Las hojas de ejemplo tienen versión en español (`*.es.svg`, en `data-es-src`), que pone el botón de idioma. Cuando Luiza ponga las suyas, hará falta también la de cada idioma.
 
 ## Movimiento
 

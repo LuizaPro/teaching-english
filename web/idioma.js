@@ -1,5 +1,5 @@
 // Botón de idioma: una bandera, la del idioma al que se cambia. El texto de la página está en inglés; la versión en español va en data-es (y en data-es-alt
-// y data-es-label para el texto alternativo de las imágenes y las etiquetas). El idioma elegido se recuerda.
+// y data-es-label para el texto alternativo de las imágenes y las etiquetas, y data-es-src para las imágenes con texto). El idioma elegido se recuerda.
 function poner(idioma) {
   document.documentElement.lang = idioma;
   const es = idioma === 'es';
@@ -10,6 +10,11 @@ function poner(idioma) {
   for (const el of document.querySelectorAll('[data-es-alt]')) {
     el.dataset.enAlt ??= el.alt;
     el.alt = es ? el.dataset.esAlt : el.dataset.enAlt;
+  }
+  // Imágenes con texto (las hojas de ejemplo): tienen su versión en español
+  for (const el of document.querySelectorAll('[data-es-src]')) {
+    el.dataset.enSrc ??= el.getAttribute('src');
+    el.setAttribute('src', es ? el.dataset.esSrc : el.dataset.enSrc);
   }
   for (const el of document.querySelectorAll('[data-es-label]')) {
     el.dataset.enLabel ??= el.getAttribute('aria-label');
