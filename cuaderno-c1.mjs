@@ -487,7 +487,7 @@ const pintarFicha = (f, i) => {
   return `<article class="ficha" id="ficha-${i + 1}" ${color(f)}>
 <header class="carpeta"><p class="lengueta">${par('span', ['Sheet', 'Ficha'])} ${i + 1}</p>
 <p>${par('span', f.tema)} · ${par('span', f.tipo)}</p>${par('h2', f.titulo)}
-<p class="origen">${par('span', ['Adapted from', 'Adaptado de'])} <i>Gold C1 Advanced</i>, p. ${PAGINAS[i].replace('-', '–')}</p></header>
+<p class="origen">${par('span', ['Adapted from Burgess and Thomas', 'Adaptado de Burgess y Thomas'])} (2018, ${PAGINAS[i].includes('-') ? 'pp' : 'p'}. ${PAGINAS[i].replace('-', '–')})</p></header>
 ${f.partes.map((p) => p.consejo
     ? `<div class="consejo">${par('b', ['Tip', 'Consejo'])}${par('p', p.consejo)}</div>`
     : `<section class="ejercicio"><span class="num">${++n}</span>${par('p', p.enunciado, 'enunciado')}${p.cuerpo.length ? `<div class="cuerpo">${cuerpo(p)}</div>` : ''}</section>`).join('\n')}
@@ -594,9 +594,9 @@ u { text-decoration-color: var(--c); text-decoration-thickness: .7mm; text-under
 .soluciones i { padding: 0 1.6mm; background: var(--c); border-radius: 1mm; font-style: normal; font-weight: 700; }
 .guion + .guion { margin-top: 8mm; }
 .guion p { margin-bottom: 2mm; break-inside: avoid; }
-.fuentes { break-before: auto; break-inside: avoid; margin-top: 14mm; max-width: 150mm; }
-.fuentes h2 { margin-bottom: 4mm; font-size: 18pt; }
-.fuentes p + p { margin-top: 4mm; }
+.fuentes { break-before: auto; break-inside: avoid; margin-top: 14mm; }
+.fuentes h2 { margin: 8mm 0 4mm; font-size: 16pt; text-align: center; }
+.apa { padding-left: 12.7mm; text-indent: -12.7mm; line-height: 2; }
 </style></head><body>
 <section class="portada">
 <h1><span>C1</span><span>Advanced</span></h1>
@@ -605,7 +605,7 @@ u { text-decoration-color: var(--c); text-decoration-thickness: .7mm; text-under
 </section>
 <section class="indice">${par('h2', ['Contents', 'Índice'])}${indice}
 <section class="carpeta">${par('p', ['At the end', 'Al final'], 'lengueta')}<ol>${[
-    ['guiones', ['Scripts to read aloud', 'Textos para leer en voz alta']], ['soluciones', ['Answers', 'Soluciones']], ['fuentes', ['Original source', 'Fuente original']],
+    ['guiones', ['Scripts to read aloud', 'Textos para leer en voz alta']], ['soluciones', ['Answers', 'Soluciones']], ['fuentes', ['References', 'Referencias']],
   ].map(([id, t]) => `<li><b></b><a href="#${id}">${par('span', t)}</a><span></span><a class="pagina" href="#${id}"></a></li>`).join('')}</ol></section></section>
 ${fichas.map(pintarFicha).join('\n')}
 <section class="final" id="guiones">${par('h2', ['Scripts to read aloud', 'Textos para leer en voz alta'])}
@@ -613,10 +613,11 @@ ${fichas.map((f, i) => guiones(f).map((g) => `<div class="guion" id="guion-${i +
     g.guion.map((p, n) => `<p><b>Speaker ${n + 1}.</b> ${m(p)}</p>`).join('')}</div></div>`).join('')).join('')}</section>
 <section class="final" id="soluciones">${par('h2', ['Answers', 'Soluciones'])}<div class="soluciones">
 ${fichas.map((f, i) => `<div ${color(f)}><h3><span class="num">${i + 1}</span>${par('span', f.titulo)}</h3><div lang="en">${f.soluciones.map((s) => `<p>${m(s)}</p>`).join('')}</div></div>`).join('\n')}</div></section>
-<section class="final fuentes" id="fuentes">${par('h2', ['Original source', 'Fuente original'])}
-<p>Burgess, S. &amp; Thomas, A. (2018). <i>Gold C1 Advanced: New Edition Coursebook</i>. Pearson Education. ISBN 978-1-292-20219-8.</p>
-${par('p', ['Pages 6 to 15 (Unit 1), 90 to 99 (Unit 9) and 100 to 101 (Progress Test 3). The page is at the top of each sheet.', 'Páginas 6 a 15 (unidad 1), 90 a 99 (unidad 9) y 100 y 101 (Progress Test 3). La página está arriba en cada ficha.'])}
-${par('p', ['The exercises in this workbook are adapted: they practise the same topics, grammar and exam tasks as those pages, with new texts and sentences.', 'Los ejercicios de este cuaderno están adaptados: practican los mismos temas, la misma gramática y las mismas tareas de examen que esas páginas, con textos y frases nuevos.'])}
+<section class="final fuentes" id="fuentes">
+<!-- APA 7: sin ISBN, las páginas van en la cita y no en la referencia, sangría francesa de 1,27 cm -->
+${par('p', ['The exercises in this workbook are adapted from Burgess and Thomas (2018, pp. 6–15, 90–101). They practise the same topics, grammar and exam tasks, with new texts and sentences.', 'Los ejercicios de este cuaderno están adaptados de Burgess y Thomas (2018, pp. 6–15, 90–101). Practican los mismos temas, la misma gramática y las mismas tareas de examen, con textos y frases nuevos.'])}
+${par('h2', ['References', 'Referencias'])}
+<p class="apa" lang="en">Burgess, S., &amp; Thomas, A. (2018). <i>Gold C1 Advanced: Coursebook</i> (2nd ed.). Pearson Education.</p>
 </section>
 <script>
 for (const a of document.querySelectorAll('.pagina')) a.textContent = ${JSON.stringify(paginas)}[a.hash.slice(1)] ?? '';
