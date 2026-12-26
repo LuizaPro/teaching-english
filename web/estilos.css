@@ -242,6 +242,26 @@ body:not(.inicio) .lado { display: none; }
 @keyframes nota { from { opacity: 0; transform: translateY(-6px); } }
 .desliza { display: none; }
 
+/* Hojas de papel con el lesson plan de Luiza en texto (no en imagen): en el móvil se adapta y se lee sin deslizar */
+.hoja {
+  max-width: 820px; min-height: min(1160px, 141vw); margin: 0 auto 32px; padding: clamp(28px, 9vw, 92px) clamp(22px, 10vw, 104px);
+  background: var(--blanco); border-radius: 8px; color: #1B1622;
+  box-shadow: 0 1px 2px rgb(54 38 77 / .08), 0 24px 48px -28px rgb(54 38 77 / .4);
+  font: 400 clamp(16px, 2.2vw, 18px)/1.45 "Times New Roman", Times, "Liberation Serif", serif;
+}
+.hoja p { margin: 0 0 .85em; }
+.hoja a { overflow-wrap: anywhere; }
+.hoja hr { margin: 0 0 1em; border: 0; border-top: 1.5px solid currentColor; }
+.hoja ol, .hoja ul { margin: 0 0 .85em; padding-left: 2.6em; }
+.hoja li { padding-left: .35em; }
+.hoja .guion { counter-reset: n; list-style: none; }
+.hoja .guion li { counter-increment: n; padding-left: 0; }
+.hoja .guion li::before { content: counter(n) "-"; font-weight: 700; }
+.hoja .flechas { list-style-type: "\27A2"; }
+.hoja .flechas ul { margin: 0; list-style-type: "\2756"; }
+.hoja .flechas li { padding-left: .6em; }
+.hoja .hoja-nombre { margin-bottom: 1.6em; color: #77717F; text-align: right; }
+
 /* Pie con los derechos. En la portada, que no se desplaza, va encima de la clase */
 .pie { padding: 8px var(--margen) 32px; text-align: center; color: var(--tinta-suave); font-size: 13px; }
 .inicio .pie {

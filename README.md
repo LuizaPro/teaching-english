@@ -21,10 +21,10 @@ Desde una terminal: `npm start`.
 | Inicio | `index.html` | Nada |
 | Theory | `theory.html` | Los nombres y el contenido de las cuatro opciones (ahora «Option 1» a «Option 4», con «Coming soon») |
 | Personal interpretation | `personal-interpretation.html` | Lo mismo |
-| Common mistakes | `common-mistakes.html` | Su lesson plan con errores, en imagen |
+| Common mistakes | `common-mistakes.html` | Los circulitos con las anotaciones de su lesson plan (dirá dónde va cada uno) |
 | Lesson plan | `lesson-plan.html` | Su lesson plan correcto, en imagen, y sus notas |
 
-Los dos lesson plans de `web/imagenes/` son de ejemplo; los dibujos de la clase y de los lados, no (ver `DESIGN.md`). Para poner los suyos:
+En Common mistakes está su lesson plan real: tres hojas copiadas de las suyas, solo lo impreso y como texto (`.hoja`), en inglés y en español. El de Lesson plan (`web/imagenes/`) sigue siendo de ejemplo; los dibujos de la clase y de los lados, no (ver `DESIGN.md`). Para poner el suyo:
 1. Copia la foto o el escaneo en `web/imagenes/` (JPG, PNG o SVG).
 2. Cambia el nombre en el `src` de la página y pon en `width` y `height` el tamaño real de la imagen.
 3. En `lesson-plan.html`, cada nota es un `<details class="punto">`: `--x` y `--y` dicen dónde va el número, en % del ancho y del alto de la imagen, y el texto va dentro de `<p class="nota">`. Con la clase `izq`, la nota se abre hacia la izquierda; úsala en los números que están cerca del borde derecho.

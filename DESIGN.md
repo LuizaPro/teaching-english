@@ -84,7 +84,8 @@ Todo sale de `dibujos.cjs`. Para volver a generarlo: `node dibujos.cjs web/image
 - **Idioma** (`.idioma`): una bandera en colores pastel (España o Reino Unido), en el ordenador y en el móvil. Enseña el idioma al que se cambia al pulsarla y gira al hacerlo.
 - **Título**: dos renglones, «LINGÜÍSTICA APLICADA» grande y «A LA ENSEÑANZA DEL INGLÉS» debajo, más pequeño y espaciado, en el ordenador y en el móvil. Por eso el título va en dos `<span>`.
 - **Opciones** (`.opcion`): los cuatro rectángulos anchos de Theory y Personal interpretation. Se abren al pinchar.
-- **Lámina con notas** (`.lamina` y `.punto`): una imagen con números que abren notas. Está en Lesson plan. Las hojas de ejemplo tienen versión en español (`*.es.svg`, en `data-es-src`), que pone el botón de idioma. Cuando Luiza ponga las suyas, hará falta también la de cada idioma.
+- **Hojas** (`.hoja`): el lesson plan real de Luiza en Common mistakes, tres hojas de papel blanco con letra tipo Times, como las impresas. Es texto, no imagen: se traduce con la bandera y en el móvil se adapta sin deslizar. El inglés está copiado tal cual, con sus erratas («Causal office wear»). Por ser una web pública lleva solo «Luiza», sin apellidos. Las anotaciones a boli no están: irán en circulitos, dentro del párrafo que les toque.
+- **Lámina con notas** (`.lamina` y `.punto`): una imagen con números que abren notas. Está en Lesson plan. La hoja de ejemplo tiene versión en español (`*.es.svg`, en `data-es-src`), que pone el botón de idioma. Cuando Luiza ponga la suya, hará falta también la del otro idioma.
 
 ## Movimiento
 
