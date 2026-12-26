@@ -14,7 +14,6 @@
   --naranja: #FDBB86;
   --verde: #B9E4C2;
   --rojo: #F4A0A0;
-  --amarillo: #FBE38C; /* circulitos y sus notas */
   --azul: #8DB6E6;        /* Lesson plan: el azul de la camiseta del niño rubio de la clase */
 
   --letra: "Lexend", "Segoe UI", sans-serif;
@@ -266,7 +265,7 @@ body:not(.inicio) .lado { display: none; }
 .punto[open] { z-index: 2; }
 .punto summary {
   position: relative; display: grid; place-items: center; width: var(--d); height: var(--d);
-  background: var(--amarillo); border: 2px solid var(--tinta); border-radius: 50%; color: var(--tinta);
+  background: var(--c); border: 2px solid var(--tinta); border-radius: 50%; color: var(--tinta);
   box-shadow: 0 3px 0 var(--tinta);
   font-size: 17px; font-weight: 700; line-height: 1; cursor: pointer; list-style: none;
   transition: transform .15s var(--curva), box-shadow .15s var(--curva);
@@ -276,11 +275,11 @@ body:not(.inicio) .lado { display: none; }
 .punto summary:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--tinta); }
 .punto summary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
 .punto summary:focus-visible { border-radius: 50%; }
-.punto[open] summary { background: var(--tinta); color: var(--amarillo); box-shadow: none; }
+.punto[open] summary { background: var(--tinta); color: var(--c); box-shadow: none; }
 .punto:has(+ .punto) { margin-top: -30px; } /* dos seguidos: el primero, más arriba */
 .punto .nota {
   position: absolute; top: calc(var(--d) + 12px); width: min(340px, 76vw); margin: 0;
-  padding: 14px 18px; background: var(--amarillo); border: 2px solid var(--tinta); border-radius: 10px; color: var(--tinta);
+  padding: 14px 18px; background: var(--c); border: 2px solid var(--tinta); border-radius: 10px; color: var(--tinta);
   box-shadow: 0 6px 0 rgb(54 38 77 / .14);
   font: 400 18px/1.4 var(--boli);
   animation: nota .2s var(--curva);
