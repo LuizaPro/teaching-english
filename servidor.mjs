@@ -14,6 +14,7 @@ const tipos = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
+  '.pdf': 'application/pdf',
 };
 
 createServer(async (peticion, respuesta) => {
