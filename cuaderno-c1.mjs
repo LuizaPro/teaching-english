@@ -520,14 +520,15 @@ p, li { text-wrap: pretty; orphans: 2; widows: 2; }
 a { color: inherit; text-decoration: none; }
 
 .portada { position: relative; page: portada; width: 210mm; height: 297mm; overflow: hidden; text-align: center; background: linear-gradient(#FFFFFF, var(--lila) 55%, #D3BDEC); }
-.portada h1 { padding-top: 34mm; font-weight: 800; letter-spacing: -.045em; }
+.portada h1 { padding-top: 40mm; font-weight: 800; letter-spacing: -.045em; }
 .portada h1 span { display: block; font-size: 62pt; line-height: 1.05; }
 .portada h1 span:first-child { font-size: 190pt; line-height: .84; letter-spacing: -.06em; }
-.portada .carpeta { --c: var(--amarillo); display: inline-block; margin: 21mm 0 0; padding: 5mm 10mm; font-size: 14pt; font-weight: 500; line-height: 1.4; }
-.portada .carpeta .lengueta { font-size: 12pt; }
-.portada img { position: absolute; bottom: 9mm; }
-.portada .lado { width: 53mm; }
-.portada .aula { bottom: 11mm; left: 37mm; width: 136mm; }
+.rotulo { display: inline-block; margin-top: 15mm; padding: 5mm 14mm 5.5mm; background: #D3BDEC; border-radius: 12mm; font-size: 13pt; line-height: 1.4; }
+.rotulo b { display: block; font-size: 21pt; line-height: 1.25; }
+.portada img { position: absolute; bottom: 13mm; }
+.portada .rama { bottom: 5mm; left: 1.5mm; width: 70mm; }
+.portada .rama + .rama { left: auto; right: 1.5mm; transform: scaleX(-1); }
+.portada .aula { left: 32mm; width: 146mm; }
 
 /* Carpeta con su pestaña, como en la web */
 .carpeta { position: relative; margin-top: 7mm; background: var(--c); border-radius: 0 4mm 4mm 4mm; }
@@ -599,8 +600,8 @@ u { text-decoration-color: var(--c); text-decoration-thickness: .7mm; text-under
 </style></head><body>
 <section class="portada">
 <h1><span>C1</span><span>Advanced</span></h1>
-<div class="carpeta">${par('p', ['Workbook', 'Cuaderno'], 'lengueta')}${par('p', [`${fichas.length} sheets of exercises, with answers`, `${fichas.length} fichas de ejercicios, con soluciones`])}</div>
-<img class="lado" style="left: 2mm" src="${WEB}imagenes/lado-izq.svg" alt=""><img class="lado" style="right: 2mm" src="${WEB}imagenes/lado-der.svg" alt=""><img class="aula" src="${WEB}imagenes/aula.svg" alt="">
+<p class="rotulo">${par('b', ['Workbook', 'Cuaderno'])}${par('span', [`${fichas.length} sheets of exercises, with answers`, `${fichas.length} fichas de ejercicios, con soluciones`])}</p>
+<img class="rama" src="${WEB}imagenes/laurel.svg" alt=""><img class="rama" src="${WEB}imagenes/laurel.svg" alt=""><img class="aula" src="${WEB}imagenes/aula.svg" alt="">
 </section>
 <section class="indice">${par('h2', ['Contents', 'Índice'])}${indice}
 <section class="carpeta">${par('p', ['At the end', 'Al final'], 'lengueta')}<ol>${[

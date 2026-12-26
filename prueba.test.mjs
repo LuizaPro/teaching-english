@@ -22,7 +22,7 @@ test('la web responde entera y no sale de web/', async (t) => {
     assert.equal(r.status, 200, ruta);
     const html = await r.text();
     for (const [v] of html.matchAll(/\?v=\d+(?=")/g)) versiones.add(v);
-    for (const [, pdf] of html.matchAll(/href="([^"]+\.pdf)"/g)) {
+    for (const [, pdf] of html.matchAll(/href="([^"]+\.pdf)\?v=\d+"/g)) {
       enlaces.add(`/${pdf}`);
       const crudo = readFileSync(`web/${pdf}`, 'latin1');
       assert.ok(crudo.startsWith('%PDF') && !crudo.includes('/Encrypt'), `${pdf}: se tiene que abrir sin contraseña`);

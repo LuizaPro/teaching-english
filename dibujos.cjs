@@ -126,21 +126,25 @@ function aula() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${AW} ${AH}" width="${AW}" height="${AH}">${p.join("")}</svg>\n`;
 }
 
-// Rama de laurel: tallo curvo de P0 (base) a P2 (punta), con hojas alternas que miran hacia la punta
-function laurel(P0, P1, P2, largo) {
+// Rama de laurel: tallo curvo de P0 (base) a P2 (punta), con hojas alternas que miran hacia la punta.
+// curva: cuánto se dobla cada hoja hacia la punta; paso: distancia entre hojas; merma: cuánto encogen al llegar a la punta
+function laurel(P0, P1, P2, largo, { curva = 0, paso = 0.085, merma = 0 } = {}) {
   const p = [];
   const punto = (t) => [0, 1].map((k) => (1 - t) ** 2 * P0[k] + 2 * (1 - t) * t * P1[k] + t * t * P2[k]);
   const tangente = (t) => [0, 1].map((k) => 2 * (1 - t) * (P1[k] - P0[k]) + 2 * t * (P2[k] - P1[k]));
   const hoja = (x, y, ang, color) => `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(ang)})"><path d="M0 0 Q${n(largo * 0.48)} ${n(-largo * 0.32)} ${largo} 0 Q${n(largo * 0.48)} ${n(largo * 0.32)} 0 0Z" fill="${color}"/><path d="M3 0 H${n(largo * 0.85)}" stroke="#5E9A6E" stroke-width="1.8" opacity=".5"/></g>`;
+  const hojaCurva = (x, y, ang, color, L, k) => `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(ang)})"><path d="M0 0 Q${n(L * 0.45)} ${n(-L * 0.36 - k * 0.7)} ${n(L)} ${n(k)} Q${n(L * 0.5)} ${n(L * 0.36 - k * 0.7)} 0 0Z" fill="${color}"/><path d="M3 0 Q${n(L * 0.48)} ${n(-k * 0.6)} ${n(L * 0.86)} ${n(k * 0.62)}" stroke="#5E9A6E" stroke-width="1.8" fill="none" opacity=".5"/></g>`;
   p.push(`<path d="M${P0} Q${P1} ${P2}" stroke="#6E9F6A" stroke-width="6" fill="none" stroke-linecap="round"/>`);
   let lado = 1;
-  for (let t = 0.1; t < 0.97; t += 0.085) {
+  for (let t = 0.1; t < 0.97; t += curva ? (paso * 1000) / Math.hypot(...tangente(t)) : paso) { // con curva, separadas por igual a lo largo del tallo
     const [x, y] = punto(t), [dx, dy] = tangente(t);
-    p.push(hoja(x, y, (Math.atan2(dy, dx) * 180) / Math.PI + lado * 46, lado > 0 ? "#8CCB9B" : "#74B886"));
+    const ang = (Math.atan2(dy, dx) * 180) / Math.PI + lado * 46, color = lado > 0 ? "#8CCB9B" : "#74B886", L = largo * (1 - merma * t);
+    p.push(curva ? hojaCurva(x, y, ang + lado * 8, color, L, -lado * curva * L) : hoja(x, y, ang, color));
     lado = -lado;
   }
   const [dx, dy] = tangente(1);
-  p.push(hoja(P2[0], P2[1], (Math.atan2(dy, dx) * 180) / Math.PI, "#8CCB9B"));
+  const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
+  p.push(curva ? hojaCurva(P2[0], P2[1], ang, "#8CCB9B", largo * (1 - merma), curva * largo * 0.5) : hoja(P2[0], P2[1], ang, "#8CCB9B"));
   return p.join("");
 }
 
@@ -230,4 +234,6 @@ fs.writeFileSync(dir + "/lado-izq.svg", lado(7, true, 7));
 fs.writeFileSync(dir + "/lado-der.svg", lado(23, false, 7));
 fs.writeFileSync(dir + "/lado-izq-movil.svg", lado(7, true, 4, 110, 0.72));
 fs.writeFileSync(dir + "/lado-der-movil.svg", lado(23, false, 4, 110, 0.72));
+// Rama para la portada del PDF de C1: más curva y alta, sin material escolar (la del otro lado es la misma en espejo)
+fs.writeFileSync(dir + "/laurel.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 0 350 960" width="350" height="960">${laurel([280, 905], [-70, 800], [105, 95], 104, { curva: 0.3, paso: 0.05, merma: 0.3 })}</svg>\n`);
 console.log("ok");
