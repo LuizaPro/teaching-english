@@ -255,6 +255,10 @@ body:not(.inicio) .lado { display: none; }
 .paso button:disabled { border-color: var(--raya); background: none; color: var(--raya); cursor: default; }
 .paso select { flex: 1; min-width: 0; padding: 0 12px; background: var(--blanco); font: 600 16px var(--letra); text-overflow: ellipsis; }
 
+/* Sin JavaScript no se pueden pasar las páginas: se ven todas seguidas. No usar <noscript> para esto: al cambiar de
+   apartado, menu.js mete la página con DOMParser y ese <noscript> se aplicaría siempre */
+@media (scripting: none) { .cuaderno > [hidden] { display: block; } .paso { display: none; } }
+
 /* Ficha del cuaderno de C1 (cuaderno-c1.mjs) */
 .ficha { overflow: hidden; background: var(--blanco); border-radius: var(--radio); box-shadow: 0 1px 2px rgb(54 38 77 / .08), 0 24px 48px -28px rgb(54 38 77 / .4); }
 .ficha > header { padding: 24px clamp(18px, 5vw, 44px) 26px; background: var(--c); }
