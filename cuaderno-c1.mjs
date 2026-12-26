@@ -1,9 +1,13 @@
-// El cuaderno de C1: 20 fichas escritas para esta web (no copian ningún libro). Va igual en Common mistakes y en Lesson plan.
-// Tras cambiar algo aquí: node cuaderno-c1.mjs   (lo escribe en las dos páginas, entre las marcas «cuaderno-c1»).
+// El cuaderno de C1 Advanced en PDF: 20 fichas con ejercicios propios, adaptados de los temas y los tipos de ejercicio del libro que usa Luiza
+// (no copian su texto: la web es pública y el libro es de una editorial). Cada ficha dice de qué página del libro sale.
+// Tras cambiar algo aquí: node cuaderno-c1.mjs   (con Chrome, hace web/c1-advanced.pdf, su versión en español y la miniatura).
 // Marcas en los textos: *cursiva*, _subrayado_, {} hueco, {3} hueco con su número, | otra línea. Lo que se traduce va en pares [inglés, español];
 // los ejercicios se quedan en inglés, porque son para practicarlo.
-import { readFileSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const limpio = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
   .replace(/(^|[\s(])'/g, '$1‘').replace(/'/g, '’');
@@ -14,20 +18,21 @@ const par = (etiqueta, [en, es], clase = '') =>
   `<${etiqueta}${clase && ` class="${clase}"`} data-es="${limpio(es)}">${limpio(en)}</${etiqueta}>`;
 
 // Piezas de una ficha
-const lista = (...frases) => `<ol lang="en">${frases.map((f) => `<li>${m(f)}</li>`).join('')}</ol>`;
+const cortas = (frases, max) => frases.length > 3 && frases.every((f) => f.replace(/\*/g, '').replace('{}', '_'.repeat(12)).length <= max) ? ' cortas' : ''; // en dos columnas
+const lista = (...frases) => `<ol class="lista${cortas(frases, 44)}" lang="en">${frases.map((f) => `<li>${m(f)}</li>`).join('')}</ol>`;
 const letras = (...frases) => `<ol class="letras" lang="en">${frases.map((f) => `<li>${m(f)}</li>`).join('')}</ol>`;
 const caja = (palabras) => `<ul class="caja" lang="en">${palabras.split(', ').map((p) => `<li>${m(p)}</li>`).join('')}</ul>`;
 const dos = (...columnas) => `<div class="dos">${columnas.join('')}</div>`;
-const tarea = (titulo, pregunta, ...frases) => `<div>${par('h4', titulo)}${par('p', pregunta)}${letras(...frases)}</div>`;
-const texto = (titulo, ...parrafos) => `<div class="texto" lang="en"><h4>${m(titulo)}</h4>${parrafos.map((p) => `<p>${m(p)}</p>`).join('')}</div>`;
+const tarea = (titulo, pregunta, ...frases) => `<div class="tarea">${par('p', titulo, 'titulo')}${par('p', pregunta)}${letras(...frases)}<p class="hablan">${[1, 2, 3, 4, 5].map((n) => `<span>${n}</span>`).join('')}</p></div>`;
+const texto = (titulo, ...parrafos) => `<div class="texto" lang="en"><p class="titulo">${m(titulo)}</p>${parrafos.map((p) => `<p>${m(p)}</p>`).join('')}</div>`;
 // Opciones A-D de los textos con huecos: una fila por hueco
 const abcd = (desde, ...filas) => `<ol class="abcd" start="${desde}" lang="en">${filas.map((f) =>
   `<li><span>${f.split(', ').map((o, i) => `<span><b>${'ABCD'[i]}</b> ${m(o)}</span>`).join('')}</span></li>`).join('')}</ol>`;
 // Preguntas con cuatro respuestas
-const preguntas = (...ps) => `<ol lang="en">${ps.map(([p, ...r]) => `<li>${m(p)}<ol class="letras">${r.map((x) => `<li>${m(x)}</li>`).join('')}</ol></li>`).join('')}</ol>`;
+const preguntas = (...ps) => `<ol lang="en">${ps.map(([p, ...r]) => `<li>${m(p)}<ol class="letras${cortas(r, 38)}">${r.map((x) => `<li>${m(x)}</li>`).join('')}</ol></li>`).join('')}</ol>`;
 const consejo = (en, es) => ({ consejo: [en, es] });
 const ej = (en, es, ...cuerpo) => ({ enunciado: [en, es], cuerpo });
-const guion = (...ps) => `<details class="plegado">${par('summary', ['Script to read aloud', 'Texto para leer en voz alta'])}<div lang="en">${ps.map((p, i) => `<p><b>Speaker ${i + 1}.</b> ${m(p)}</p>`).join('')}</div></details>`;
+const guion = (...ps) => ({ guion: ps });
 
 const CASA = ['Homes and cities', 'Casas y ciudades'];
 const MENTE = ['Mind and memory', 'Mente y memoria'];
@@ -105,7 +110,7 @@ const fichas = [
       "*1* Painting: A it's finished, B the activity, perhaps unfinished. Packing: A how many boxes, B how long. Reading: A I had finished it, B I was still busy with it.",
       '*2* 1 have viewed, 2 have been carrying, 3 have you known, 4 both, 5 will have saved, 6 both',
       '*3* feelings: adore, hate, prefer; knowledge: doubt, realise, recognise; possession: belong, own, possess; communication: admit, agree, promise; senses: see, smell, sound',
-      "*4* 1 'm having, 2 has, 3 are you looking, 4 looks, 5 is being, 6 smells"],
+      "*4* 1 am having, 2 has, 3 are you looking, 4 looks, 5 is being, 6 smells"],
   },
   {
     tema: CASA, tipo: ESCUCHAR, titulo: ['Why I moved', 'Por qué me mudé'],
@@ -469,32 +474,190 @@ const fichas = [
   },
 ];
 
+// Página de cada ficha en el libro: Gold C1 Advanced New Edition Coursebook (unidad 1, unidad 9 y Progress Test 3)
+const PAGINAS = ['6', '7', '8', '9', '10-11', '12', '13', '14', '15', '90', '91', '92', '93', '94-95', '96', '97', '98', '99', '100', '101'];
+const COLOR = new Map([[CASA, '--naranja'], [MENTE, '--azul'], [TEST, '--verde']]);
+const color = (f) => `style="--c: var(${COLOR.get(f.tema)})"`;
+const guiones = (f) => f.partes.flatMap((p) => p.cuerpo ?? []).filter((c) => c.guion);
+
 const pintarFicha = (f, i) => {
   let n = 0;
-  const partes = f.partes.map((p) => p.consejo
+  const cuerpo = (p) => p.cuerpo.map((c) => c.guion
+    ? `<p class="aviso">${par('span', ['Script to read aloud: page', 'Texto para leer en voz alta: página'])} <a class="pagina" href="#guion-${i + 1}"></a></p>` : c).join('');
+  return `<article class="ficha" id="ficha-${i + 1}" ${color(f)}>
+<header class="carpeta"><p class="lengueta">${par('span', ['Sheet', 'Ficha'])} ${i + 1}</p>
+<p>${par('span', f.tema)} · ${par('span', f.tipo)}</p>${par('h2', f.titulo)}
+<p class="origen">${par('span', ['Adapted from', 'Adaptado de'])} <i>Gold C1 Advanced</i>, p. ${PAGINAS[i].replace('-', '–')}</p></header>
+${f.partes.map((p) => p.consejo
     ? `<div class="consejo">${par('b', ['Tip', 'Consejo'])}${par('p', p.consejo)}</div>`
-    : `<section class="ejercicio"><span class="num">${++n}</span>${par('h4', p.enunciado)}${p.cuerpo.length ? `<div class="cuerpo">${p.cuerpo.join('')}</div>` : ''}</section>`);
-  return `<article class="ficha"${i ? ' hidden' : ''}>
-<header>${par('span', f.tema)}<span aria-hidden="true"> · </span>${par('span', f.tipo)}${par('h3', f.titulo)}</header>
-${partes.join('\n')}
-<details class="plegado">${par('summary', ['Answers', 'Soluciones'])}<div lang="en">${f.soluciones.map((s) => `<p>${m(s)}</p>`).join('')}</div></details>
+    : `<section class="ejercicio"><span class="num">${++n}</span>${par('p', p.enunciado, 'enunciado')}${p.cuerpo.length ? `<div class="cuerpo">${cuerpo(p)}</div>` : ''}</section>`).join('\n')}
 </article>`;
 };
 
-export const html = `<section class="cuaderno">
-<h2 data-es="Cuaderno de C1">C1 workbook</h2>
-<div class="paso"><button type="button" data-ir="-1" disabled aria-label="Previous page" data-es-label="Página anterior">‹</button><select autocomplete="off" aria-label="Go to page" data-es-label="Ir a la página">${
-  fichas.map((f, i) => par('option', f.titulo.map((t) => `${i + 1}. ${t}`))).join('')}</select><button type="button" data-ir="1" aria-label="Next page" data-es-label="Página siguiente">›</button></div>
+const indice = [CASA, MENTE, TEST].map((tema) => `<section class="carpeta" style="--c: var(${COLOR.get(tema)})">${par('p', tema, 'lengueta')}<ol>${
+  fichas.map((f, i) => f.tema !== tema ? '' : `<li><b>${i + 1}</b><a href="#ficha-${i + 1}">${par('span', f.titulo)}</a>${par('span', f.tipo)}<a class="pagina" href="#ficha-${i + 1}"></a></li>`).join('')}</ol></section>`).join('');
+
+const WEB = new URL('./web/', import.meta.url).href;
+const documento = (idioma, paginas = {}) => `<!DOCTYPE html>
+<html lang="${idioma}"><head><meta charset="utf-8"><title>C1 Advanced</title>
+<style>
+@font-face { font-family: "Lexend"; src: url("${WEB}fuentes/lexend.woff2"); font-weight: 100 900; }
+@font-face { font-family: "Kalam"; src: url("${WEB}fuentes/kalam-400.woff2"); font-weight: 400; }
+@font-face { font-family: "Kalam"; src: url("${WEB}fuentes/kalam-700.woff2"); font-weight: 700; }
+@page {
+  size: A4; margin: 13mm 17mm 16mm;
+  @bottom-left { content: "C1 Advanced"; font: 600 8.5pt "Lexend"; color: #5E5175; }
+  @bottom-right { content: counter(page); font: 600 10pt "Lexend"; color: #36264D; }
+}
+@page portada { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+:root { --lila: #E6DAF4; --tinta: #36264D; --suave: #5E5175; --raya: #D5CBE5; --naranja: #FDBB86; --verde: #B9E4C2; --amarillo: #FBE38C; --azul: #8DB6E6; --c: var(--lila); }
+*, *::before { box-sizing: border-box; }
+html { print-color-adjust: exact; }
+body { margin: 0; color: var(--tinta); font: 400 10pt/1.45 "Lexend", sans-serif; }
+h1, h2, p, ol, ul, dl, dd { margin: 0; }
+h1, h2 { font-weight: 700; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+p, li { text-wrap: pretty; orphans: 2; widows: 2; }
+a { color: inherit; text-decoration: none; }
+
+.portada { position: relative; page: portada; width: 210mm; height: 297mm; overflow: hidden; text-align: center; background: linear-gradient(#FFFFFF, var(--lila) 55%, #D3BDEC); }
+.portada h1 { padding-top: 34mm; font-weight: 800; letter-spacing: -.045em; }
+.portada h1 span { display: block; font-size: 62pt; line-height: 1.05; }
+.portada h1 span:first-child { font-size: 190pt; line-height: .84; letter-spacing: -.06em; }
+.portada .carpeta { --c: var(--amarillo); display: inline-block; margin: 21mm 0 0; padding: 5mm 10mm; font-size: 14pt; font-weight: 500; line-height: 1.4; }
+.portada .carpeta .lengueta { font-size: 12pt; }
+.portada img { position: absolute; bottom: 9mm; }
+.portada .lado { width: 53mm; }
+.portada .aula { bottom: 11mm; left: 37mm; width: 136mm; }
+
+/* Carpeta con su pestaña, como en la web */
+.carpeta { position: relative; margin-top: 7mm; background: var(--c); border-radius: 0 4mm 4mm 4mm; }
+.lengueta { position: absolute; bottom: calc(100% - .3mm); left: 0; padding: 1.4mm 7mm .6mm 5mm; background: var(--c); border-radius: 2.5mm 2.5mm 0 0; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+
+.indice, .ficha, .final { break-before: page; }
+.indice h2, .final h2 { margin-bottom: 7mm; font-size: 26pt; }
+.indice h2 { margin-bottom: 0; }
+.indice .carpeta { margin: 12mm 0 0; padding: 2mm 5mm; break-inside: avoid; }
+.indice ol { padding: 0; list-style: none; }
+.indice li { display: grid; grid-template-columns: 8mm 1fr 45mm 8mm; gap: 2mm; padding: 1.35mm 0; }
+.indice li + li { border-top: 1px solid rgb(54 38 77 / .18); }
+.indice .pagina { text-align: right; font-weight: 600; }
+.cortas { columns: 2; column-gap: 6mm; }
+.dos .cortas { columns: 1; }
+
+.ficha > header { margin-bottom: 6mm; padding: 3.5mm 6mm 4mm; }
+.ficha > header h2 { margin: .5mm 0 1.5mm; font-size: 22pt; }
+.origen { font-size: 9pt; }
+.ficha > * + *:not(header) { margin-top: 5mm; }
+.ejercicio { display: grid; grid-template-columns: 7.5mm minmax(0, 1fr); gap: 2.5mm 3.5mm; break-inside: avoid; }
+.num { display: grid; place-items: center; width: 7.5mm; height: 7.5mm; border-radius: 50%; background: var(--c); font-weight: 700; line-height: 1; }
+.enunciado { padding-top: .9mm; font-weight: 600; break-after: avoid; }
+.cuerpo { grid-column: 2; }
+.cuerpo > * + * { margin-top: 3mm; }
+.cuerpo ol { padding-left: 6mm; }
+.cuerpo li + li { margin-top: 1.1mm; }
+.cuerpo li { break-inside: avoid; }
+.cuerpo li::marker { font-weight: 600; }
+.letras { list-style-type: upper-alpha; }
+li > .letras { margin: 1mm 0 2.5mm; }
+.letras li + li { margin-top: .6mm; }
+u { text-decoration-color: var(--c); text-decoration-thickness: .7mm; text-underline-offset: 1mm; }
+.hueco-n { white-space: nowrap; }
+.hueco { display: inline-block; width: 20mm; border-bottom: .35mm dotted var(--suave); }
+.titulo { font-weight: 600; }
+.texto { padding: 3.5mm 5mm; background: #F5F0FA; border-radius: 3mm; }
+.texto .titulo { margin-bottom: 1.5mm; font-size: 12.5pt; }
+.texto p + p:not(.titulo + p) { margin-top: 2.2mm; }
+.caja { display: flex; flex-wrap: wrap; gap: 1mm 6mm; padding: 3mm 5mm; list-style: none; border: .5mm solid var(--c); border-radius: 3mm; font-weight: 500; break-inside: avoid; }
+.caja li { margin: 0 !important; }
+.abcd > li > span { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.dos, .tres { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.tres { grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.tres .texto { padding: 4mm; }
+.tarea { display: flex; flex-direction: column; }
+.tarea .letras { margin-bottom: 3mm; }
+.tarea { break-inside: avoid; }
+.tarea p + p { margin-bottom: 1.5mm; }
+.hablan { display: flex; gap: 2mm; margin: auto 0 0 !important; }
+.hablan span { flex: 1; padding: .7mm 1.5mm; height: 9mm; border: .35mm solid var(--suave); border-radius: 1.5mm; font-size: 8.5pt; line-height: 1.2; }
+.usos div { display: grid; grid-template-columns: 48mm 1fr; gap: 4mm; padding: 1.8mm 0; border-bottom: 1px solid var(--raya); break-inside: avoid; }
+.usos dt { font-weight: 600; }
+.consejo { padding: 2mm 5mm; background: var(--amarillo); border-radius: 3mm; font: 400 12pt/1.3 "Kalam"; break-inside: avoid; }
+.consejo b { display: block; }
+.aviso { font-size: 9.5pt; color: var(--suave); }
+.aviso .pagina { font-weight: 600; }
+
+.final h3 { display: flex; align-items: center; gap: 2.5mm; margin: 0 0 1.5mm; font-size: 11pt; font-weight: 600; line-height: 1.25; }
+.soluciones { columns: 2; column-gap: 9mm; font-size: 9.5pt; line-height: 1.45; }
+.soluciones > div { margin-bottom: 5.5mm; break-inside: avoid; }
+.soluciones p { margin-bottom: 1mm; }
+.soluciones i { padding: 0 1.6mm; background: var(--c); border-radius: 1mm; font-style: normal; font-weight: 700; }
+.guion + .guion { margin-top: 8mm; }
+.guion p { margin-bottom: 2mm; break-inside: avoid; }
+.fuentes { break-before: auto; break-inside: avoid; margin-top: 14mm; max-width: 150mm; }
+.fuentes h2 { margin-bottom: 4mm; font-size: 18pt; }
+.fuentes p + p { margin-top: 4mm; }
+</style></head><body>
+<section class="portada">
+<h1><span>C1</span><span>Advanced</span></h1>
+<div class="carpeta">${par('p', ['Workbook', 'Cuaderno'], 'lengueta')}${par('p', [`${fichas.length} sheets of exercises, with answers`, `${fichas.length} fichas de ejercicios, con soluciones`])}</div>
+<img class="lado" style="left: 2mm" src="${WEB}imagenes/lado-izq.svg" alt=""><img class="lado" style="right: 2mm" src="${WEB}imagenes/lado-der.svg" alt=""><img class="aula" src="${WEB}imagenes/aula.svg" alt="">
+</section>
+<section class="indice">${par('h2', ['Contents', 'Índice'])}${indice}
+<section class="carpeta">${par('p', ['At the end', 'Al final'], 'lengueta')}<ol>${[
+    ['guiones', ['Scripts to read aloud', 'Textos para leer en voz alta']], ['soluciones', ['Answers', 'Soluciones']], ['fuentes', ['Original source', 'Fuente original']],
+  ].map(([id, t]) => `<li><b></b><a href="#${id}">${par('span', t)}</a><span></span><a class="pagina" href="#${id}"></a></li>`).join('')}</ol></section></section>
 ${fichas.map(pintarFicha).join('\n')}
-</section>`;
+<section class="final" id="guiones">${par('h2', ['Scripts to read aloud', 'Textos para leer en voz alta'])}
+${fichas.map((f, i) => guiones(f).map((g) => `<div class="guion" id="guion-${i + 1}" ${color(f)}><h3><span class="num">${i + 1}</span>${par('span', f.titulo)}</h3><div lang="en">${
+    g.guion.map((p, n) => `<p><b>Speaker ${n + 1}.</b> ${m(p)}</p>`).join('')}</div></div>`).join('')).join('')}</section>
+<section class="final" id="soluciones">${par('h2', ['Answers', 'Soluciones'])}<div class="soluciones">
+${fichas.map((f, i) => `<div ${color(f)}><h3><span class="num">${i + 1}</span>${par('span', f.titulo)}</h3><div lang="en">${f.soluciones.map((s) => `<p>${m(s)}</p>`).join('')}</div></div>`).join('\n')}</div></section>
+<section class="final fuentes" id="fuentes">${par('h2', ['Original source', 'Fuente original'])}
+<p>Burgess, S. &amp; Thomas, A. (2018). <i>Gold C1 Advanced: New Edition Coursebook</i>. Pearson Education. ISBN 978-1-292-20219-8.</p>
+${par('p', ['Pages 6 to 15 (Unit 1), 90 to 99 (Unit 9) and 100 to 101 (Progress Test 3). The page is at the top of each sheet.', 'Páginas 6 a 15 (unidad 1), 90 a 99 (unidad 9) y 100 y 101 (Progress Test 3). La página está arriba en cada ficha.'])}
+${par('p', ['The exercises in this workbook are adapted: they practise the same topics, grammar and exam tasks as those pages, with new texts and sentences.', 'Los ejercicios de este cuaderno están adaptados: practican los mismos temas, la misma gramática y las mismas tareas de examen que esas páginas, con textos y frases nuevos.'])}
+</section>
+<script>
+for (const a of document.querySelectorAll('.pagina')) a.textContent = ${JSON.stringify(paginas)}[a.hash.slice(1)] ?? '';
+${idioma === 'es' ? `for (const el of document.querySelectorAll('[data-es]')) el.textContent = el.dataset.es;` : ''}
+// Si a una ficha le sobran unas líneas para la página siguiente, se encoge un poco hasta que entra
+addEventListener('load', () => {
+  const alto = 259 / 25.4 * 96; // 268 mm de hoja menos la pestaña y un poco de margen
+  document.body.style.width = '176mm'; // el ancho útil de la hoja, para medir como en el papel
+  for (const ficha of document.querySelectorAll('.ficha')) {
+    const hojas = Math.floor(ficha.offsetHeight / alto);
+    for (let z = 0.99; hojas && ficha.getBoundingClientRect().height > hojas * alto && z >= 0.86; z -= 0.01) ficha.style.zoom = z;
+    if (ficha.getBoundingClientRect().height > hojas * alto) ficha.style.zoom = '';
+  }
+  document.body.style.width = '';
+});
+</script>
+</body></html>`;
+
+// En qué página del PDF cae cada enlace interno (Chrome escribe las páginas en orden y los destinos como «/ficha-1 [101 0 R /XYZ»)
+function destinos(pdf) {
+  const crudo = readFileSync(pdf, 'latin1');
+  const hojas = [...crudo.matchAll(/\n(\d+) 0 obj\s*<<((?:(?!endobj)[^])*)/g)].filter((o) => /\/Type \/Page\b/.test(o[2])).map((o) => o[1]);
+  return Object.fromEntries([...crudo.matchAll(/\/([a-z]+(?:-\d+)?) \[(\d+) 0 R \/XYZ/g)].map(([, id, hoja]) => [id, hojas.indexOf(hoja) + 1]));
+}
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  for (const pagina of ['common-mistakes', 'lesson-plan']) {
-    const ruta = new URL(`./web/${pagina}.html`, import.meta.url);
-    const antes = readFileSync(ruta, 'utf8');
-    const despues = antes.replace(/(<!-- cuaderno-c1 -->)[^]*(<!-- \/cuaderno-c1 -->)/, (_, a, b) => `${a}\n${html}\n${b}`);
-    if (!despues.includes(html)) throw new Error(`${pagina}.html no tiene las marcas «cuaderno-c1»`);
-    writeFileSync(ruta, despues);
+  const chrome = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+  const web = fileURLToPath(new URL('./web/', import.meta.url));
+  const tmp = mkdtempSync(join(tmpdir(), 'cuaderno-'));
+  const pintar = (html, ...opciones) => execFileSync(chrome, ['--headless', `--user-data-dir=${join(tmp, 'perfil')}`, ...opciones, pathToFileURL(html).href], { stdio: 'ignore' });
+  try {
+    for (const [idioma, pdf] of [['en', 'c1-advanced.pdf'], ['es', 'c1-advanced.es.pdf']]) {
+      const html = join(tmp, `${idioma}.html`);
+      // Dos vueltas: la primera dice en qué página cae cada ficha y la segunda lo escribe en el índice
+      for (let vuelta = 0, paginas; vuelta < 2; vuelta++, paginas = destinos(join(web, pdf))) {
+        writeFileSync(html, documento(idioma, paginas));
+        pintar(html, '--no-pdf-header-footer', '--generate-pdf-document-outline', `--print-to-pdf=${join(web, pdf)}`);
+      }
+    }
+    // Miniatura de la tarjeta: la portada en pequeño (A4 a 96 puntos por pulgada)
+    pintar(join(tmp, 'en.html'), '--hide-scrollbars', '--window-size=794,1123', '--force-device-scale-factor=0.3', `--screenshot=${join(web, 'imagenes', 'c1-advanced.png')}`);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
-  console.log(`${fichas.length} fichas`);
 }

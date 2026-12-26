@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { html as cuaderno } from './cuaderno-c1.mjs';
+import { readFileSync } from 'node:fs';
 
 const PUERTO = 4476;
 const base = `http://127.0.0.1:${PUERTO}`;
@@ -22,7 +22,12 @@ test('la web responde entera y no sale de web/', async (t) => {
     assert.equal(r.status, 200, ruta);
     const html = await r.text();
     for (const [v] of html.matchAll(/\?v=\d+(?=")/g)) versiones.add(v);
-    if (/mistakes|lesson-plan/.test(ruta)) assert.ok(html.replaceAll('\r\n', '\n').includes(cuaderno), `${ruta}: falta pasar node cuaderno-c1.mjs`);
+    for (const [, pdf] of html.matchAll(/href="([^"]+\.pdf)"/g)) {
+      enlaces.add(`/${pdf}`);
+      const crudo = readFileSync(`web/${pdf}`, 'latin1');
+      assert.ok(crudo.startsWith('%PDF') && !crudo.includes('/Encrypt'), `${pdf}: se tiene que abrir sin contraseña`);
+      assert.match(html, new RegExp(`\\(${crudo.match(/\/Type \/Page\b/g).length} pages\\)`), `${ruta}: el número de páginas del PDF`);
+    }
     for (const [, href] of html.matchAll(/(?:href|src)="([^"#:]+)(?:#[^"]*)?"/g)) enlaces.add(new URL(href, base + ruta).pathname);
   }
   assert.equal(versiones.size, 1, 'las cinco páginas deben llevar el mismo ?v=');
