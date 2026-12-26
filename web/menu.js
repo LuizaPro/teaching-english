@@ -10,13 +10,14 @@ const hacia = (de, a) =>
 const terminadas = (el) => Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished));
 const sinAlmohadilla = (url) => url.split('#')[0];
 
-// Las páginas se piden una vez y se guardan, para que el cambio no espere a la red
+// Las páginas se guardan un minuto, para que el cambio no espere a la red. no-cache: siempre la última versión publicada
 const paginas = new Map();
 function pedir(url) {
   if (!paginas.has(url)) {
-    const texto = fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status))));
+    const texto = fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status))));
     texto.catch(() => paginas.delete(url));
     paginas.set(url, texto);
+    setTimeout(() => paginas.delete(url), 60000);
   }
   return paginas.get(url);
 }
@@ -34,6 +35,9 @@ addEventListener('DOMContentLoaded', () => {
   // el laurel de los lados) se queda tal cual, para que no parpadee.
   async function cambiar(url, empujar) {
     const nuevo = new DOMParser().parseFromString(await pedir(url), 'text/html');
+    // Si mientras tanto se ha publicado otra versión, se carga la página entera, con sus estilos
+    const estilos = (d) => d.querySelector('link[rel=stylesheet]').getAttribute('href');
+    if (estilos(nuevo) !== estilos(document)) throw new Error('hay una versión nueva');
     const piezas = [];
     let antesDeCabecera = true;
     for (const n of nuevo.body.childNodes) {
@@ -143,4 +147,23 @@ addEventListener('DOMContentLoaded', () => {
   });
 
   if (!quieto) for (const a of cabecera.querySelectorAll('a.cajon, a.casa')) pedir(sinAlmohadilla(a.href));
+});
+
+// Cuadernos (.cuaderno): se ve una página cada vez, con las flechas o la lista. Va en document para que sirva
+// también cuando el contenido se cambia sin recargar
+function pasar(barra, n) {
+  const cuaderno = barra.parentElement;
+  const hojas = cuaderno.querySelectorAll(':scope > article');
+  barra.querySelector('select').selectedIndex = n;
+  hojas.forEach((hoja, i) => { hoja.hidden = i !== n; });
+  barra.querySelector('[data-ir="-1"]').disabled = n === 0;
+  barra.querySelector('[data-ir="1"]').disabled = n === hojas.length - 1;
+  if (cuaderno.getBoundingClientRect().top < 0) cuaderno.scrollIntoView();
+}
+document.addEventListener('click', (e) => {
+  const boton = e.target.closest('[data-ir]');
+  if (boton) pasar(boton.parentElement, boton.parentElement.querySelector('select').selectedIndex + Number(boton.dataset.ir));
+});
+document.addEventListener('change', (e) => {
+  if (e.target.matches('.paso select')) pasar(e.target.parentElement, e.target.selectedIndex);
 });
