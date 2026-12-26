@@ -235,5 +235,5 @@ fs.writeFileSync(dir + "/lado-der.svg", lado(23, false, 7));
 fs.writeFileSync(dir + "/lado-izq-movil.svg", lado(7, true, 4, 110, 0.72));
 fs.writeFileSync(dir + "/lado-der-movil.svg", lado(23, false, 4, 110, 0.72));
 // Rama para la portada del PDF de C1: más curva y alta, sin material escolar (la del otro lado es la misma en espejo)
-fs.writeFileSync(dir + "/laurel.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 0 350 960" width="350" height="960">${laurel([280, 905], [-70, 800], [105, 95], 104, { curva: 0.3, paso: 0.05, merma: 0.3 })}</svg>\n`);
+fs.writeFileSync(dir + "/laurel.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 310 350 650" width="350" height="650">${laurel([280, 905], [-60, 810], [85, 400], 104, { curva: 0.3, paso: 0.05, merma: 0.3 })}</svg>\n`);
 console.log("ok");
