@@ -277,7 +277,7 @@ body:not(.inicio) .lado { display: none; }
 .punto summary:focus-visible { border-radius: 50%; }
 .punto[open] summary { background: var(--tinta); color: var(--c); box-shadow: none; }
 .punto .nota {
-  position: absolute; top: calc(var(--d) + 12px); width: min(340px, 76vw); margin: 0;
+  position: absolute; top: calc(var(--d) + 12px); width: min(390px, 84vw); margin: 0;
   padding: 14px 18px; background: var(--c); border: 2px solid var(--tinta); border-radius: 10px; color: var(--tinta);
   box-shadow: 0 6px 0 rgb(54 38 77 / .14);
   font: 400 18px/1.4 var(--boli);
@@ -286,6 +286,7 @@ body:not(.inicio) .lado { display: none; }
 .punto.izq .nota { left: 0; }
 .punto.der .nota { right: 0; }
 .nota b { display: block; margin-bottom: 4px; }
+.nota span + span { display: block; margin-top: 8px; }
 @keyframes nota { from { opacity: 0; transform: translateY(-6px); } }
 
 /* Pie con los derechos. En la portada, que no se desplaza, va encima de la clase */
