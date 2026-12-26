@@ -245,7 +245,7 @@ body:not(.inicio) .lado { display: none; }
   font: 400 clamp(16px, 2.2vw, 18px)/1.45 "Times New Roman", Times, "Liberation Serif", serif;
 }
 .hoja p { margin: 0 0 .85em; }
-.hoja a { overflow-wrap: anywhere; }
+.hoja a { overflow-wrap: anywhere; text-decoration: none; } /* sin subrayado: lo pidió Luiza */
 .hoja hr { margin: 0 0 1em; border: 0; border-top: 1.5px solid currentColor; }
 .hoja ol, .hoja ul { margin: 0 0 .85em; padding-left: 2.6em; }
 .hoja li { padding-left: .35em; }
@@ -276,7 +276,6 @@ body:not(.inicio) .lado { display: none; }
 .punto summary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
 .punto summary:focus-visible { border-radius: 50%; }
 .punto[open] summary { background: var(--tinta); color: var(--c); box-shadow: none; }
-.punto:has(+ .punto) { margin-top: -30px; } /* dos seguidos: el primero, más arriba */
 .punto .nota {
   position: absolute; top: calc(var(--d) + 12px); width: min(340px, 76vw); margin: 0;
   padding: 14px 18px; background: var(--c); border: 2px solid var(--tinta); border-radius: 10px; color: var(--tinta);
