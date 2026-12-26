@@ -285,6 +285,11 @@ body:not(.inicio) .lado { display: none; }
 }
 .punto.izq .nota { left: 0; }
 .punto.der .nota { right: 0; }
+/* *Notes, al final de la hoja: un cuadradito en su sitio del texto. La nota se abre hacia arriba, porque debajo no cabe */
+.punto.cuadro { position: relative; display: inline-block; margin-top: 4px; }
+.punto.cuadro summary, .punto.cuadro summary:focus-visible { border-radius: 9px; }
+.punto.cuadro summary { width: auto; padding: 0 16px; font: 700 18px/1 "Times New Roman", Times, "Liberation Serif", serif; }
+.punto.cuadro .nota { top: auto; bottom: calc(100% + 12px); left: -35px; }
 .nota b { display: block; margin-bottom: 4px; }
 .nota span + span { display: block; margin-top: 8px; }
 @keyframes nota { from { opacity: 0; transform: translateY(-6px); } }
