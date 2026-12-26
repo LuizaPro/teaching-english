@@ -167,3 +167,12 @@ document.addEventListener('click', (e) => {
 document.addEventListener('change', (e) => {
   if (e.target.matches('.paso select')) pasar(e.target.parentElement, e.target.selectedIndex);
 });
+
+// Circulitos con notas (.punto): se cierran al pulsar fuera o con Escape
+document.addEventListener('click', (e) => {
+  for (const punto of document.querySelectorAll('.punto[open]')) if (!punto.contains(e.target)) punto.open = false;
+});
+document.addEventListener('keydown', (e) => {
+  const punto = e.key === 'Escape' && document.querySelector('.punto[open]');
+  if (punto) { punto.open = false; punto.firstElementChild.focus(); }
+});

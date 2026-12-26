@@ -21,7 +21,7 @@ Desde una terminal: `npm start`.
 | Inicio | `index.html` | Nada |
 | Theory | `theory.html` | Los nombres y el contenido de las cuatro opciones (ahora «Option 1» a «Option 4», con «Coming soon») |
 | Personal interpretation | `personal-interpretation.html` | Lo mismo |
-| Common mistakes | `common-mistakes.html` | Los circulitos con las anotaciones de su lesson plan (dirá dónde va cada uno) |
+| Common mistakes | `common-mistakes.html` | Nada por ahora: tiene su lesson plan con los siete circulitos y sus notas |
 | Lesson plan | `lesson-plan.html` | Su lesson plan bueno, cuando lo pase (ahora solo está el PDF de C1) |
 
 En Common mistakes está su lesson plan real: tres hojas copiadas de las suyas, solo lo impreso y como texto (`.hoja`), en inglés y en español. Se ven de una en una.

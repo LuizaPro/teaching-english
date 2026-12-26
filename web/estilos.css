@@ -14,7 +14,7 @@
   --naranja: #FDBB86;
   --verde: #B9E4C2;
   --rojo: #F4A0A0;
-  --amarillo: #FBE38C;    /* notas y números de la lámina */
+  --amarillo: #FBE38C; /* circulitos y sus notas */
   --azul: #8DB6E6;        /* Lesson plan: el azul de la camiseta del niño rubio de la clase */
 
   --letra: "Lexend", "Segoe UI", sans-serif;
@@ -210,38 +210,6 @@ body:not(.inicio) .lado { display: none; }
 .opcion-cuerpo { padding: 24px 26px 28px; }
 .pendiente { margin: 0; padding: 28px; border: 2px dashed var(--raya); border-radius: 10px; color: var(--tinta-suave); text-align: center; }
 
-/* Lesson plan en imagen, con números que abren notas */
-.pista { max-width: 820px; margin: 0 auto 18px; color: var(--tinta-suave); }
-.lamina {
-  position: relative; max-width: 820px; margin: 0 auto;
-  background: var(--blanco); border-radius: 8px;
-  box-shadow: 0 1px 2px rgb(54 38 77 / .08), 0 24px 48px -28px rgb(54 38 77 / .4);
-}
-.lamina img { display: block; width: 100%; height: auto; border-radius: 8px; }
-.punto { position: absolute; left: var(--x); top: var(--y); z-index: 1; }
-.punto[open] { z-index: 2; }
-.punto summary {
-  display: grid; place-items: center; width: 40px; height: 40px; margin: -20px 0 0 -20px;
-  background: var(--c); border: 2px solid var(--tinta); border-radius: 50%; /* del color del apartado */
-  box-shadow: 0 3px 0 var(--tinta);
-  font-weight: 700; cursor: pointer; list-style: none;
-  transition: transform .15s var(--curva), box-shadow .15s var(--curva);
-}
-.punto summary::-webkit-details-marker { display: none; }
-.punto summary:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--tinta); }
-.punto summary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
-.punto[open] summary { background: var(--tinta); color: #fff; }
-.nota {
-  position: absolute; top: 30px; left: -20px; width: min(280px, 66vw); margin: 0;
-  padding: 12px 16px; background: var(--amarillo); border: 2px solid var(--tinta); border-radius: 10px;
-  box-shadow: 0 6px 0 rgb(54 38 77 / .14);
-  font: 400 19px/1.3 var(--boli);
-  animation: nota .2s var(--curva);
-}
-.punto.izq .nota { left: auto; right: -20px; }
-@keyframes nota { from { opacity: 0; transform: translateY(-6px); } }
-.desliza { display: none; }
-
 /* Tarjeta del cuaderno de C1: la portada en pequeño y el enlace al PDF */
 .libro {
   display: flex; align-items: center; gap: 22px; max-width: 820px; margin: 0 auto 32px; padding: 14px 20px;
@@ -271,7 +239,8 @@ body:not(.inicio) .lado { display: none; }
 
 /* Hojas de papel con el lesson plan de Luiza en texto (no en imagen): en el móvil se adapta y se lee sin deslizar */
 .hoja {
-  max-width: 820px; min-height: min(1160px, 141vw); margin: 0 auto 32px; padding: clamp(28px, 9vw, 92px) clamp(22px, 10vw, 104px);
+  --borde: clamp(22px, 10vw, 104px);
+  position: relative; max-width: 820px; min-height: min(1160px, 141vw); margin: 0 auto 32px; padding: clamp(28px, 9vw, 92px) var(--borde);
   background: var(--blanco); border-radius: 8px; color: #1B1622;
   box-shadow: 0 1px 2px rgb(54 38 77 / .08), 0 24px 48px -28px rgb(54 38 77 / .4);
   font: 400 clamp(16px, 2.2vw, 18px)/1.45 "Times New Roman", Times, "Liberation Serif", serif;
@@ -288,6 +257,38 @@ body:not(.inicio) .lado { display: none; }
 .hoja .flechas ul { margin: 0; list-style-type: "\2756"; }
 .hoja .flechas li { padding-left: .6em; }
 .hoja .hoja-nombre { margin-bottom: 1.6em; color: #77717F; text-align: right; }
+
+/* Circulitos con las correcciones, en los márgenes de la hoja: al pulsarlos se abre una nota. La altura es la del sitio
+   donde están escritos en el HTML (sin top), así siguen a su párrafo en cualquier pantalla y en los dos idiomas */
+.punto { --d: clamp(32px, 5vw, 40px); position: absolute; z-index: 1; margin-top: -6px; font-family: var(--letra); }
+.punto.izq { left: calc((var(--borde) - var(--d)) / 2); }
+.punto.der { right: calc((var(--borde) - var(--d)) / 2); }
+.punto[open] { z-index: 2; }
+.punto summary {
+  position: relative; display: grid; place-items: center; width: var(--d); height: var(--d);
+  background: var(--amarillo); border: 2px solid var(--tinta); border-radius: 50%; color: var(--tinta);
+  box-shadow: 0 3px 0 var(--tinta);
+  font-size: 17px; font-weight: 700; line-height: 1; cursor: pointer; list-style: none;
+  transition: transform .15s var(--curva), box-shadow .15s var(--curva);
+}
+.punto summary::after { content: ""; position: absolute; inset: -8px; } /* más sitio para el dedo */
+.punto summary::-webkit-details-marker { display: none; }
+.punto summary:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--tinta); }
+.punto summary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tinta); }
+.punto summary:focus-visible { border-radius: 50%; }
+.punto[open] summary { background: var(--tinta); color: var(--amarillo); box-shadow: none; }
+.punto:has(+ .punto) { margin-top: -30px; } /* dos seguidos: el primero, más arriba */
+.punto .nota {
+  position: absolute; top: calc(var(--d) + 12px); width: min(340px, 76vw); margin: 0;
+  padding: 14px 18px; background: var(--amarillo); border: 2px solid var(--tinta); border-radius: 10px; color: var(--tinta);
+  box-shadow: 0 6px 0 rgb(54 38 77 / .14);
+  font: 400 18px/1.4 var(--boli);
+  animation: nota .2s var(--curva);
+}
+.punto.izq .nota { left: 0; }
+.punto.der .nota { right: 0; }
+.nota b { display: block; margin-bottom: 4px; }
+@keyframes nota { from { opacity: 0; transform: translateY(-6px); } }
 
 /* Pie con los derechos. En la portada, que no se desplaza, va encima de la clase */
 .pie { padding: 8px var(--margen) 32px; text-align: center; color: var(--tinta-suave); font-size: 13px; }
@@ -317,12 +318,7 @@ body:not(.inicio) .lado { display: none; }
   .lado { top: 70px; width: calc(50% - 128px); height: calc(100% - 70px - 70.8vw + 16px); object-fit: cover; }
   .lado-izq { left: 4px; }
   .lado-der { right: 4px; }
-  /* La lámina se lee a buen tamaño y se desliza de lado; el hueco de abajo deja sitio a las notas */
-  .desliza { display: block; max-width: 820px; margin: -6px auto 12px; color: var(--tinta-suave); font-size: 15px; }
-  .lamina-marco { overflow-x: auto; margin: 0 calc(-1 * var(--margen)) -150px; padding: 0 var(--margen) 150px; }
-  .lamina { width: 680px; max-width: none; }
   .opcion summary { padding: 16px 20px; font-size: 19px; }
-  .punto summary { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
   /* Los ejercicios, a todo el ancho debajo de su enunciado */
   .cuerpo { grid-column: 1 / -1; }
   .texto { padding: 16px 18px; }
